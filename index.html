@@ -25,6 +25,9 @@ html,body{margin:0;padding:0;width:100vw;height:100vh;height:100dvh;overflow:hid
 .ib{position:fixed;top:max(8px,env(safe-area-inset-top));width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:rgba(10,18,32,.6);display:flex;align-items:center;justify-content:center;padding:0;touch-action:none}
 #pauseBtn{right:max(10px,env(safe-area-inset-right))}
 #restartBtn{right:calc(max(10px,env(safe-area-inset-right)) + 48px)}
+#restartBtn::after{content:'';position:absolute;inset:-3px;border-radius:15px;padding:3px;pointer-events:none;opacity:0;background:conic-gradient(#fbbf24 calc(var(--hp,0)*360deg),transparent 0);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+#restartBtn.holding{background:rgba(251,191,36,.22);border-color:#fbbf24}#restartBtn.holding::after{opacity:1}
+body.in-fight #restartBtn{display:none!important}
 .ib:active{background:rgba(60,90,140,.7)}
 #ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,10,20,.6);z-index:20}
 #ov.show{display:flex}
@@ -104,7 +107,31 @@ body.in-garage .pedal,body.in-garage .ib,body.in-garage #lootbadge,body.in-garag
 #rotate{position:fixed;inset:0;z-index:20000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#0b1220;font-size:20px;font-weight:700;letter-spacing:.05em;text-align:center;padding:24px}
 #rotate svg{width:84px;height:84px;animation:rot 2.2s ease-in-out infinite}
 @keyframes rot{0%,20%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
-#boost-hud{position:fixed;top:max(6px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:12;display:none;align-items:center;justify-content:center;gap:clamp(6px,1.4vw,10px);pointer-events:none;touch-action:manipulation}body.in-driving:not(.in-menu):not(.in-garage):not(.in-postbeat):not(.is-paused) #boost-hud{display:flex}#boost-hud .bh-btn{position:relative;pointer-events:auto;width:clamp(38px,10.8vh,44px);height:clamp(38px,10.8vh,44px);padding:0;margin:0;border-radius:999px;border:1.5px solid rgba(255,255,255,.26);background:radial-gradient(circle at 35% 30%,rgba(34,48,74,.88),rgba(8,14,26,.9));color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;box-shadow:0 4px 12px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16);transition:transform .08s ease,opacity .15s ease,filter .15s ease,border-color .15s ease,box-shadow .15s ease}#boost-hud .bh-btn:active{transform:scale(.92)}#boost-hud .bh-btn.empty{opacity:.42;filter:grayscale(.65);border-color:rgba(255,255,255,.14)}#boost-hud .bh-btn.active{opacity:1;filter:none;border-color:var(--bc,#38bdf8);box-shadow:0 0 14px var(--bc,#38bdf8),0 4px 12px rgba(0,0,0,.5)}#boost-hud .bh-ring{position:absolute;inset:-2px;width:calc(100% + 4px);height:calc(100% + 4px);transform:rotate(-90deg);pointer-events:none}#boost-hud .bh-track{fill:none;stroke:rgba(255,255,255,.08);stroke-width:2.8}#boost-hud .bh-prog{fill:none;stroke:var(--bc,#38bdf8);stroke-width:3.2;stroke-linecap:round;opacity:0;transition:opacity .12s ease}#boost-hud .bh-btn.active .bh-prog{opacity:1}#boost-hud .bh-ico{width:54%;height:54%;display:block;pointer-events:none}#boost-hud .bh-cnt{position:absolute;right:-3px;bottom:-3px;min-width:16px;height:16px;padding:0 3px;border-radius:999px;background:#0f172a;border:1.5px solid var(--bc,#38bdf8);color:#f8fafc;font:900 9.5px/13px system-ui,sans-serif;text-align:center;font-variant-numeric:tabular-nums;pointer-events:none}#boost-hud .bh-btn.empty .bh-cnt{border-color:#64748b;color:#94a3b8}#boost-hud .bh-key{position:absolute;left:-2px;top:-2px;width:13px;height:13px;border-radius:999px;background:rgba(15,23,42,.88);border:1px solid rgba(255,255,255,.28);color:#cbd5e1;font:800 8px/11px system-ui,sans-serif;text-align:center;pointer-events:none}@media (hover:none) and (pointer:coarse){#boost-hud .bh-key{display:none}}
+#boost-hud{position:fixed;top:max(6px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:12;display:none;align-items:center;justify-content:center;gap:clamp(6px,1.4vw,10px);pointer-events:none;touch-action:manipulation}body.in-driving:not(.in-menu):not(.in-garage):not(.in-postbeat):not(.is-paused) #boost-hud{display:flex}#boost-hud .bh-btn{position:relative;pointer-events:auto;width:clamp(38px,10.8vh,44px);height:clamp(38px,10.8vh,44px);padding:0;margin:0;border-radius:999px;border:1.5px solid rgba(255,255,255,.26);background:radial-gradient(circle at 35% 30%,rgba(34,48,74,.88),rgba(8,14,26,.9));color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;box-shadow:0 4px 12px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16);transition:transform .08s ease,opacity .15s ease,filter .15s ease,border-color .15s ease,box-shadow .15s ease}#boost-hud .bh-btn:active{transform:scale(.92)}#boost-hud .bh-btn.empty{opacity:.42;filter:grayscale(.65);border-color:rgba(255,255,255,.14)}#boost-hud .bh-btn.active{opacity:1;filter:none;border-color:var(--bc,#38bdf8);box-shadow:0 0 14px var(--bc,#38bdf8),0 4px 12px rgba(0,0,0,.5)}#boost-hud .bh-ring{position:absolute;inset:-2px;width:calc(100% + 4px);height:calc(100% + 4px);transform:rotate(-90deg);pointer-events:none}#boost-hud .bh-track{fill:none;stroke:rgba(255,255,255,.08);stroke-width:2.8}#boost-hud .bh-prog{fill:none;stroke:var(--bc,#38bdf8);stroke-width:3.2;stroke-linecap:round;opacity:0;transition:opacity .12s ease}#boost-hud .bh-btn.active .bh-prog{opacity:1}#boost-hud .bh-ico{width:54%;height:54%;display:block;pointer-events:none}#boost-hud .bh-cnt{position:absolute;right:-3px;bottom:-3px;min-width:16px;height:16px;padding:0 3px;border-radius:999px;background:#0f172a;border:1.5px solid var(--bc,#38bdf8);color:#f8fafc;font:900 9.5px/13px system-ui,sans-serif;text-align:center;font-variant-numeric:tabular-nums;pointer-events:none}#boost-hud .bh-btn.empty .bh-cnt{border-color:#64748b;color:#94a3b8}
+.mute-t::before{content:'\1F50A'}body.is-muted .mute-t::before{content:'\1F507'}
+#muteBtn{position:fixed;z-index:955;display:none;width:36px;height:36px;padding:0;align-items:center;justify-content:center;border-radius:11px;border:1px solid rgba(255,255,255,.28);background:rgba(10,18,32,.72);color:#fff;font:17px sans-serif;touch-action:manipulation}
+body.in-menu #muteBtn{display:flex;left:max(10px,env(safe-area-inset-left));top:max(8px,env(safe-area-inset-top))}
+body.in-fight:not(.is-paused):not(.in-postbeat) #muteBtn{display:flex;right:max(10px,env(safe-area-inset-right));top:calc(max(8px,env(safe-area-inset-top)) + 48px)}
+body.in-garage #muteBtn{display:none}
+#garage .gh .mute-t{flex:none;width:32px;height:32px;padding:0;border-radius:10px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.09);font-size:15px}
+@media (max-width:620px){#garage .gh .gt{display:none}}
+@media (orientation:portrait){#muteBtn{display:none!important}}
+.mus-t{position:relative}.mus-t::before{content:'\1F3B5'}body.music-off .mus-t::before{opacity:.4}body.music-off .mus-t::after{content:'';position:absolute;left:6px;right:6px;top:50%;height:2px;background:#ff6b6b;transform:rotate(-45deg)}
+#musicBtn,#newsBtn{position:fixed;z-index:955;display:none;width:36px;height:36px;padding:0;align-items:center;justify-content:center;border-radius:11px;border:1px solid rgba(255,255,255,.28);background:rgba(10,18,32,.72);color:#fff;font:17px sans-serif;touch-action:manipulation}
+body.in-menu:not(.in-garage) #musicBtn,body.in-menu:not(.in-garage) #newsBtn{display:flex;top:max(8px,env(safe-area-inset-top))}
+body.in-menu #musicBtn{left:calc(max(10px,env(safe-area-inset-left)) + 42px)}
+#newsBtn{left:calc(max(10px,env(safe-area-inset-left)) + 84px)}
+body.in-fight:not(.is-paused):not(.in-postbeat) #musicBtn{display:flex;right:calc(max(10px,env(safe-area-inset-right)) + 42px);top:calc(max(8px,env(safe-area-inset-top)) + 48px)}
+#garage .gh .mus-t{flex:none;width:32px;height:32px;padding:0;border-radius:10px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.09);font-size:15px}
+@media (max-width:620px){#garage .gh{gap:5px}}
+#news-ov{position:fixed;inset:0;z-index:990;display:none;align-items:center;justify-content:center;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:rgba(5,10,20,.78);box-sizing:border-box}
+#news-ov.show{display:flex}
+.nw-panel{width:min(480px,100%);max-height:100%;display:flex;flex-direction:column;box-sizing:border-box;padding:12px 16px;border-radius:18px;background:linear-gradient(180deg,#1a273c,#0e1624);border:1px solid rgba(255,255,255,.22);box-shadow:0 18px 46px rgba(0,0,0,.55);color:#e2ecf8;font-family:system-ui,sans-serif}
+.nw-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none}.nw-head h2{margin:0;font-size:17px;font-weight:900;color:#fde68a}
+#news-x{width:34px;height:34px;border-radius:10px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.1);color:#fff;font:800 15px system-ui,sans-serif;cursor:pointer}
+.nw-body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;font-size:12.5px;line-height:1.4}
+.nw-body h3{margin:10px 0 4px;font-size:13px;color:#7dd3fc}.nw-body ul{margin:0;padding-left:18px}.nw-body li{margin:3px 0}
+@media (orientation:portrait){#musicBtn,#newsBtn,#news-ov{display:none!important}}
 @media (orientation:portrait){#rotate{display:flex}.pedal,.ib,#lootbadge,#boost-hud,#menu-ov,#garage,#post-beat{display:none!important}}
 </style>
 <style>
@@ -128,7 +155,11 @@ body.in-garage .pedal,body.in-garage .ib,body.in-garage #lootbadge,body.in-garag
 <div id="gas" class="pedal" role="button" aria-label="Gaz"><span class="sr-only">GAZ</span><svg class="pedal-svg" viewBox="0 0 92 140" aria-hidden="true"><defs><linearGradient id="gsMetal" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#8b95a5"/><stop offset="22%" stop-color="#dce3ec"/><stop offset="48%" stop-color="#aeb7c4"/><stop offset="78%" stop-color="#697383"/><stop offset="100%" stop-color="#3e4653"/></linearGradient><linearGradient id="gsRim" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e5eaf0" stop-opacity=".9"/><stop offset="50%" stop-color="#4e5868"/><stop offset="100%" stop-color="#1b2028"/></linearGradient><linearGradient id="gsRub" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0b0e12"/><stop offset="45%" stop-color="#282d36"/><stop offset="100%" stop-color="#0d1015"/></linearGradient><linearGradient id="gsStem" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#1e242d"/><stop offset="50%" stop-color="#6b778a"/><stop offset="100%" stop-color="#191e26"/></linearGradient><pattern id="gsBrush" width="12" height="4" patternUnits="userSpaceOnUse"><line x1="0" y1="1" x2="12" y2="1" stroke="#fff" stroke-opacity=".1" stroke-width=".6"/><line x1="0" y1="3" x2="12" y2="3" stroke="#000" stroke-opacity=".11" stroke-width=".6"/></pattern></defs><rect x="35" y="118" width="22" height="21" rx="3" fill="url(#gsStem)" stroke="#0f1318" stroke-width="1.5"/><rect x="6" y="4" width="80" height="118" rx="14" fill="url(#gsRim)" stroke="#11161d" stroke-width="2"/><rect x="11" y="9" width="70" height="108" rx="10" fill="url(#gsMetal)" stroke="#232933" stroke-width="1.4"/><rect x="11" y="9" width="70" height="108" rx="10" fill="url(#gsBrush)"/><rect x="15" y="11" width="62" height="2" rx="1" fill="#f8fafc" opacity=".6"/><g fill="url(#gsRub)" stroke="#090c10" stroke-width="1"><rect x="19" y="21" width="8" height="84" rx="4"/><rect x="31" y="21" width="8" height="84" rx="4"/><rect x="43" y="21" width="8" height="84" rx="4"/><rect x="55" y="21" width="8" height="84" rx="4"/><rect x="67" y="21" width="6" height="84" rx="3"/></g><g stroke="#4b5563" stroke-width=".9" stroke-linecap="round" opacity=".55"><line x1="21" y1="25" x2="21" y2="101"/><line x1="33" y1="25" x2="33" y2="101"/><line x1="45" y1="25" x2="45" y2="101"/><line x1="57" y1="25" x2="57" y2="101"/></g><g><circle cx="16" cy="14" r="2.5" fill="#2c333e"/><circle cx="15.5" cy="13.4" r="1.35" fill="#e2e8f0"/><circle cx="76" cy="14" r="2.5" fill="#2c333e"/><circle cx="75.5" cy="13.4" r="1.35" fill="#e2e8f0"/><circle cx="16" cy="111" r="2.5" fill="#2c333e"/><circle cx="15.5" cy="110.4" r="1.35" fill="#e2e8f0"/><circle cx="76" cy="111" r="2.5" fill="#2c333e"/><circle cx="75.5" cy="110.4" r="1.35" fill="#e2e8f0"/></g></svg></div>
 <div id="restartBtn" class="ib" role="button" aria-label="Baştan"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.2-5.1" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M21 3.5V10h-6.5z" fill="#fff"/></svg></div>
 <div id="pauseBtn" class="ib" role="button" aria-label="Duraklat"><svg width="20" height="20" viewBox="0 0 24 24"><rect x="6" y="5" width="4.2" height="14" rx="1.2" fill="#fff"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2" fill="#fff"/></svg></div>
-<div id="boost-hud" role="group" aria-label="Sürüş boostları"><button type="button" class="bh-btn empty" data-boost="nitro" style="--bc:#38bdf8" aria-label="Nitro (1)"><svg class="bh-ring" viewBox="0 0 44 44" aria-hidden="true"><circle class="bh-track" cx="22" cy="22" r="19"/><circle class="bh-prog" cx="22" cy="22" r="19" stroke-dasharray="119.38" stroke-dashoffset="119.38"/></svg><svg class="bh-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2L5 13h6l-1.2 9L19 10.5h-6L13.5 2z" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.3" stroke-linejoin="round"/></svg><span class="bh-key">1</span><span class="bh-cnt">0</span></button><button type="button" class="bh-btn empty" data-boost="spikes" style="--bc:#f59e0b" aria-label="Dikenli lastik (2)"><svg class="bh-ring" viewBox="0 0 44 44" aria-hidden="true"><circle class="bh-track" cx="22" cy="22" r="19"/><circle class="bh-prog" cx="22" cy="22" r="19" stroke-dasharray="119.38" stroke-dashoffset="119.38"/></svg><svg class="bh-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2 3.3 3.8-1 .2 3.9 3.6 1.5-2.1 3.3 2.1 3.3-3.6 1.5-.2 3.9-3.8-1-2 3.3-2-3.3-3.8 1-.2-3.9L2.4 16.1l2.1-3.3-2.1-3.3L6 8l.2-3.9 3.8 1z" fill="#475569" stroke="#fde68a" stroke-width="1.1" stroke-linejoin="round"/><circle cx="12" cy="12" r="5" fill="#1e293b" stroke="#f59e0b" stroke-width="1.6"/><circle cx="12" cy="12" r="2" fill="#f8fafc"/></svg><span class="bh-key">2</span><span class="bh-cnt">0</span></button><button type="button" class="bh-btn empty" data-boost="magnet" style="--bc:#22d3ee" aria-label="Altın ve elmas mıknatısı (3)"><svg class="bh-ring" viewBox="0 0 44 44" aria-hidden="true"><circle class="bh-track" cx="22" cy="22" r="19"/><circle class="bh-prog" cx="22" cy="22" r="19" stroke-dasharray="119.38" stroke-dashoffset="119.38"/></svg><svg class="bh-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v8a6 6 0 0 0 12 0V4h-3.6v8a2.4 2.4 0 0 1-4.8 0V4z" fill="#22d3ee" stroke="#fef08a" stroke-width="1.2" stroke-linejoin="round"/><rect x="5.6" y="3.5" width="4.4" height="3.2" rx=".7" fill="#fef08a"/><rect x="14" y="3.5" width="4.4" height="3.2" rx=".7" fill="#fef08a"/></svg><span class="bh-key">3</span><span class="bh-cnt">0</span></button></div>
+<button type="button" id="muteBtn" class="mute-t" tabindex="-1" aria-label="Sesi aç/kapat"></button>
+<button type="button" id="musicBtn" class="mus-t" tabindex="-1" aria-label="Müzik"></button>
+<button type="button" id="newsBtn" aria-label="Güncelleme Notları">📢</button>
+<div id="news-ov" role="dialog" aria-modal="true" aria-labelledby="news-t"><div class="nw-panel"><div class="nw-head"><h2 id="news-t">Güncelleme Notları</h2><button type="button" id="news-x" aria-label="Kapat">✕</button></div><div class="nw-body"><h3>Yeni: Daha Akrobatik Sürüş</h3><ul><li>Takla atmak kolaylaştı: havada dönüş daha hızlı, takla daha erken sayılıyor.</li><li>Turun %70’ini geçince araç taklayı kendisi tamamlıyor.</li><li>Ön kaldırma ve havalanma kolaylaştı.</li></ul><h3>Son Güncellemeler</h3><ul><li>Hıza göre ileri bakan ve hafifçe uzaklaşan sürüş kamerası.</li><li>Haritaya özel rekor bayrağı ve düşük yakıt uyarısı.</li><li>Dar ekranlarda para/elmas ve mesafe panellerinin çakışması giderildi.</li><li>Mıknatıs, kırık tavan, yakıt uyarı rengi ve sandık göstergesi hataları düzeltildi.</li></ul><h3>Hata Düzeltmeleri</h3><ul><li>Görevler panelini kapatırken oluşan hata giderildi.</li><li>Aktif boost süreleri kapı ve arena savaşlarında korunup devam ediyor.</li><li>Zafer ve garaj özetine kazanılan elmaslar eklendi.</li><li>Mesafe görevleri yeniden başlatma ve menüye çıkışta da sayılıyor.</li><li>Turbo parçaları araç/mavi sandık havuzuna eklendi.</li></ul><h3>Kontroller &amp; Arayüz</h3><ul><li>Dönüşüm ve arena sırasında duraklatma aktif; sekme gizlenince oyun otomatik duraklıyor.</li><li>Yeniden başlatma basılı tutarak onaylanıyor ve savaşta gizleniyor.</li><li>Çentik/güvenli alan uyumu sağlandı; para/elmas ve boost panellerinin çakışması giderildi.</li><li>Küçük ekranlarda okunaklı yazılar ve arenada daha büyük can barları getirildi.</li><li>Menü, garaj ve arenaya sessize alma ile müzik açma/kapama tuşları eklendi.</li></ul><h3>Oynanış &amp; Görsel İyileştirmeler</h3><ul><li>Arena sarsıntısı artık HUD'ı sallamıyor; sert iniş ve tavan kopmalarına darbe hissi, ses ve titreşim eklendi.</li><li>İlk tur için havada eğim, takla, boost ve gadget ipuçları eklendi.</li><li>Arenada frenle zamanlamalı savunma ("SIKI DURUŞ!") ve ücretsiz başlangıç booster gadget'ı eklendi.</li><li>Araç ve düşman altına yüksekliğe göre değişen zemin gölgesi ile takla ilerleme yayı eklendi.</li><li>Toplama/takla ödüllerinde yükselen yazılar, sayaç nabzı ve kapılara ~100 m kala uyarı eklendi.</li><li>Özgün oyun müziği ve bu güncelleme notları sekmesi eklendi.</li></ul></div></div></div>
+<div id="boost-hud" role="group" aria-label="Sürüş boostları"><button type="button" class="bh-btn empty" data-boost="nitro" style="--bc:#38bdf8" aria-label="Nitro"><svg class="bh-ring" viewBox="0 0 44 44" aria-hidden="true"><circle class="bh-track" cx="22" cy="22" r="19"/><circle class="bh-prog" cx="22" cy="22" r="19" stroke-dasharray="119.38" stroke-dashoffset="119.38"/></svg><svg class="bh-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2L5 13h6l-1.2 9L19 10.5h-6L13.5 2z" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.3" stroke-linejoin="round"/></svg><span class="bh-cnt">0</span></button><button type="button" class="bh-btn empty" data-boost="spikes" style="--bc:#f59e0b" aria-label="Dikenli lastik"><svg class="bh-ring" viewBox="0 0 44 44" aria-hidden="true"><circle class="bh-track" cx="22" cy="22" r="19"/><circle class="bh-prog" cx="22" cy="22" r="19" stroke-dasharray="119.38" stroke-dashoffset="119.38"/></svg><svg class="bh-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2 3.3 3.8-1 .2 3.9 3.6 1.5-2.1 3.3 2.1 3.3-3.6 1.5-.2 3.9-3.8-1-2 3.3-2-3.3-3.8 1-.2-3.9L2.4 16.1l2.1-3.3-2.1-3.3L6 8l.2-3.9 3.8 1z" fill="#475569" stroke="#fde68a" stroke-width="1.1" stroke-linejoin="round"/><circle cx="12" cy="12" r="5" fill="#1e293b" stroke="#f59e0b" stroke-width="1.6"/><circle cx="12" cy="12" r="2" fill="#f8fafc"/></svg><span class="bh-cnt">0</span></button><button type="button" class="bh-btn empty" data-boost="magnet" style="--bc:#22d3ee" aria-label="Altın ve elmas mıknatısı"><svg class="bh-ring" viewBox="0 0 44 44" aria-hidden="true"><circle class="bh-track" cx="22" cy="22" r="19"/><circle class="bh-prog" cx="22" cy="22" r="19" stroke-dasharray="119.38" stroke-dashoffset="119.38"/></svg><svg class="bh-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v8a6 6 0 0 0 12 0V4h-3.6v8a2.4 2.4 0 0 1-4.8 0V4z" fill="#22d3ee" stroke="#fef08a" stroke-width="1.2" stroke-linejoin="round"/><rect x="5.6" y="3.5" width="4.4" height="3.2" rx=".7" fill="#fef08a"/><rect x="14" y="3.5" width="4.4" height="3.2" rx=".7" fill="#fef08a"/></svg><span class="bh-cnt">0</span></button></div>
 <div id="ov"><div class="panel"><h2 id="ovT"></h2><p id="ovS"></p><div class="row"><button id="ovA" class="pb"></button><button id="ovB" class="pb alt"></button></div><div id="ovMenuRow"><button id="ovMenuBtn" type="button">ANA MENÜ</button></div><div id="ovTools"><button id="ovAudioBtn" class="tb" type="button"></button><button id="ovFsBtn" class="tb" type="button" style="display:none"></button><button id="ovSaveBtn" class="tb" type="button">💾 KAYIT / PROFİL</button></div></div></div>
 <div id="menu-ov" aria-label="Ana Menü"><div class="m-card"><div class="m-head"><h1>TEPE ARENA YARIŞI</h1><div class="m-sub">Tırman · Dönüş · Boss’ları ez</div></div><div class="m-stats-row"><div class="m-stats"><span class="m-g" id="menu-gold">🪙 0</span><span class="m-d" id="menu-gems">💎 0</span><span class="m-sep">|</span><span id="menu-best">EN İYİ 0m</span></div><button id="menu-chests" class="m-chest" type="button" aria-label="Bekleyen sandıkları aç"></button></div><div id="menu-maps" class="m-maps" role="group" aria-label="Harita seç"></div><div class="m-acts"><button id="menu-play" class="m-play" type="button">OYNA</button><button id="menu-gar" class="m-gar" type="button">GARAJ</button><div class="m-sec-row"><button id="menu-missions" class="m-mis" type="button"><span>GÖREVLER</span><span id="menu-missions-badge" class="m-mis-badge">0%</span></button></div></div></div></div>
 <div id="post-beat" role="button" aria-label="Garaja devam et"></div>
@@ -181,8 +212,8 @@ const CONFIG = {
     base: 76, wheelR: 16, attachY: 13, susLen: 18, travel: 16,
     k: 27, damp: 2.15, bumpK: 280,
     engine: 235, top: 18.2 * PIXELS_PER_METER, reverse: 120, reverseTop: 5 * PIXELS_PER_METER, brake: 240, roll: 0.05, mu: 1.35,
-    gravity: 9.81 * PIXELS_PER_METER * 1.2, drag: 0.00022, rg2: 1444,
-    angDragGround: 1.9, angDragAir: 0.10, airTorque: 11.5, maxSpin: 5.2,
+    gravity: 9.81 * PIXELS_PER_METER * 1.1, drag: 0.00022, rg2: 1444,
+    angDragGround: 1.9, angDragAir: 0.10, airTorque: 14.5, maxSpin: 6.2,
     head: { x: -8, y: -27, r: 15 },
     pts: [[48, 15], [-50, 15], [54, 2], [-54, 0], [-34, -41], [12, -41], [0, 16]],
     bodyK: 420, bodyC: 16, bodyMu: 0.8
@@ -202,6 +233,7 @@ const CONFIG = {
 const STATE = {
   mode: 'menu',                    // 'menu' | 'driving' | 'transform' | 'arena' | 'garage' | 'gameover'
   paused: false,
+  hints: {},                       // first-run hint flags (persisted inside hcr_cats_save_v1)
   gold: 0,
   gems: 0,
   unlockedVehicles: [],
@@ -224,7 +256,19 @@ function ensureBoostState() {
   }
   return STATE.boosts;
 }
+const boostBank = { nitro: 0, spikes: 0, magnet: 0 };             // remaining boost seconds parked while a gate transform / arena fight runs
+function pauseActiveBoosts() {                                     // park remaining timers (merge so repeated calls never overwrite with zeros)
+  for (const k in boostBank) if (activeBoosts[k] > 0) boostBank[k] = activeBoosts[k];
+  activeBoosts.nitro = 0; activeBoosts.spikes = 0; activeBoosts.magnet = 0;
+  if (STATE.car) STATE.car.nitroFxT = 0;
+  if (typeof syncBoostHud === 'function') syncBoostHud();
+}
+function resumeActiveBoosts() {                                    // driving restarted after the arena: give the parked time back
+  for (const k in boostBank) { if (boostBank[k] > 0) activeBoosts[k] = boostBank[k]; boostBank[k] = 0; }
+  if (typeof syncBoostHud === 'function') syncBoostHud();
+}
 function resetActiveBoosts() {
+  boostBank.nitro = 0; boostBank.spikes = 0; boostBank.magnet = 0;
   activeBoosts.nitro = 0; activeBoosts.spikes = 0; activeBoosts.magnet = 0;
   if (STATE.car) STATE.car.nitroFxT = 0;
   if (typeof syncBoostHud === 'function') syncBoostHud();
@@ -322,7 +366,22 @@ function resetCarDrivetrain(car) {
   car.throttleLift = false; car.shiftFlameT = 0; car.shiftFxPend = 0;
   car.boost = 0; car.bovPulse = 0; car.bovCd = 0;
 }
+let runDistActive = false, runDistRep = 0;                         // run-distance mission reporting: one report per run (max-semantics, never double counted)
+function reportRunDistance(d) {
+  d = Math.max(0, Math.floor(d || 0));
+  if (d > runDistRep) { runDistRep = d; try { if (window.MISSIONS && MISSIONS.report) MISSIONS.report('distance', d, true); } catch (e) { /* ignore */ } }
+}
+function endRunDistance() {                                        // restart / quit while a run is live
+  if (!runDistActive) return;
+  runDistActive = false;
+  reportRunDistance(STATE.car ? STATE.car.x / PPM : 0);
+}
 function resetRun() {
+  FIN.reset();
+  document.body.classList.remove('in-fight');                      // 2A: restart button must never stay hidden after a fight
+  if (runDistActive) { try { GARAGE.trackMaps(); } catch (e) { /* ignore */ } }   // Y4: bank the live run before freezing the new target
+  STATE.record = newRecord();
+  endRunDistance(); runDistActive = true; runDistRep = 0;
   clearPostRunBeat();
   STATE.lastRunSummary = null;
   STATE.runStats = { gold: 0, gems: 0, chests: [] };
@@ -334,25 +393,27 @@ function resetRun() {
   resetActiveBoosts(); ensureBoostState();
   STATE.mode = 'driving'; STATE.paused = false;
   STATE.fuelMax = CONFIG.FUEL.capacity * (1 + 0.2 * (S.fuel - 1)) * STATE.runMods.vb.fuel; STATE.fuel = STATE.fuelMax;
-  STATE.time = 0; STATE.flips = 0; STATE.stub = null; STATE.tx = null; STATE.nextGateIndex = 0; STATE.clearedGates = new Set(); STATE.over = null; STATE.toasts = []; STATE.particles = [];
+  STATE.time = 0; STATE.flips = 0; STATE.stub = null; STATE.tx = null; STATE.nextGateIndex = 0; STATE.clearedGates = new Set(); STATE.over = null; STATE.toasts = []; STATE.particles = []; clearPopups();
   const cy = terrainY(0) - (P.attachY + P.susLen + P.wheelR) + 7;
   const mk = function (lx) { return { lx: lx, vis: 0, tComp: 0, spin: 0, spinV: 0, contact: false, vt: 0, wx: 0, wy: 0, nx: 0, ny: -1, cxp: 0, cyp: 0, dust: 0, impact: 0 }; };
   const _initCid = STATE.runMods ? STATE.runMods.chassisId : 'starter';
   STATE.car = { x: 0, y: cy, a: 0, vx: 0, vy: 0, w: 0, px: 0, py: cy, pa: 0, grounded: 2, air: false, airT: 0, groundT: 0, rot: 0, flipsPending: 0, flipBoostT: 0, flipDir: 1, noFuelT: 0, stopT: 0, grace: 0.5, roofGrace: 0, hasRoof: _initCid !== 'moto', roofBroken: false, roofDebris: [], rpm: DT_IDLE_RPM, gear: 1, shiftTimer: 0, throttleLift: false, shiftFlameT: 0, shiftFxPend: 0, boost: 0, bovPulse: 0, bovCd: 0, nitroFxT: 0, wheels: [mk(-P.base / 2), mk(P.base / 2)] };
   STATE.gates = CONFIG.CHECKPOINTS.map(function (m) { const x = m * PPM; return { meter: m, x: x, y: terrainY(x), hit: false, boss: m === CONFIG.CHECKPOINTS[CONFIG.CHECKPOINTS.length - 1] }; });
   resetItems();
-  STATE.cam.x = 0; STATE.cam.y = cy; STATE.cam.z = 1; STATE.cam.init = false; V.ax = 0.36; V.ay = 0.6; INPUT.clear();
+  STATE.cam.x = 0; STATE.cam.y = cy; STATE.cam.z = 1; STATE.cam.init = false; V.ax = 0.36; V.ay = 0.6; DCAM.reset(); _tachRpm = 0; INPUT.clear();
   if (typeof hideOverlay === 'function') hideOverlay();
   if (window.MENU && window.MENU.hide) MENU.hide();
   try { if (typeof LootUI !== 'undefined' && LootUI.sync) LootUI.sync(); } catch (e) { /* ignore */ }
   try { if (typeof AudioFx !== 'undefined' && AudioFx.engine) AudioFx.engine(); } catch (e) { /* ignore */ }
 }
 function gameOver(reason) {
+  FIN.reset();
   if (STATE.mode === 'gameover' || STATE.mode === 'garage' || STATE.mode === 'menu') return;
   clearPostRunBeat();
   const d = Math.max(0, Math.floor((STATE.car ? STATE.car.x : 0) / PPM));
   try { if (typeof GARAGE !== 'undefined' && GARAGE.trackMaps) GARAGE.trackMaps(); } catch (e) { /* ignore */ }
   resetActiveBoosts();
+  document.body.classList.remove('in-fight');
   STATE.mode = 'gameover'; STATE.paused = false; STATE.over = { reason: reason };
   if (STATE.car) { STATE.car.vx = 0; STATE.car.vy = 0; STATE.car.w = 0; resetCarDrivetrain(STATE.car); }
   INPUT.clear();
@@ -364,7 +425,7 @@ function gameOver(reason) {
   const gemsEarned = Math.max(0, Math.floor(rs.gems || 0));
   const chestsEarned = Array.isArray(rs.chests) ? rs.chests.slice() : [];
   STATE.lastRunSummary = { type: 'defeat', reason: label, meters: d, goldEarned: goldEarned, gemsEarned: gemsEarned, chestsEarned: chestsEarned };
-  try { if (window.MISSIONS && MISSIONS.report) MISSIONS.report('distance', d, true); } catch (e) { /* ignore */ }
+  runDistActive = false; reportRunDistance(d);
   try { if (typeof SAVE !== 'undefined' && SAVE.save) SAVE.save(true); } catch (e) { /* ignore */ }
   schedulePostRunBeat('defeat', 1300, label, d + ' m  ·  +' + goldEarned + '🪙' + (gemsEarned > 0 ? '  ·  +' + gemsEarned + '💎' : ''), 'GARAJ İÇİN DOKUN');
 }
@@ -412,7 +473,7 @@ function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; le
 function nearGateBefore(m, d) { for (let i = 0; i < CONFIG.CHECKPOINTS.length; i++) { const g = CONFIG.CHECKPOINTS[i]; if (m >= g - d && m <= g + 40) return true; } return false; }
 function buildItems() {
   const rng = mulberry32(20261218), items = [], L = CONFIG.TERRAIN.LENGTH_M - 40;
-  let m = 22, clusterIdx = 0;
+  let m = 22;
   while (m < L) {                                                  // coin arcs following the slope
     const n = 5 + Math.floor(rng() * 5);
     {                                                              // a diamond in front of EVERY coin-arc cluster
@@ -423,7 +484,6 @@ function buildItems() {
       }
     }
     for (let j = 0; j < n; j++) { const x = (m + j * 2.4) * PPM; items.push({ t: 'coin', x: x, y: terrainY(x) - 32 - Math.sin(Math.PI * j / (n - 1)) * 26, got: false }); }
-    clusterIdx++;
     m += n * 2.4 + 45 + rng() * 75;
   }
   const cps = CONFIG.CHECKPOINTS, addFuel = function (fm) {
@@ -610,8 +670,10 @@ function stepPhysics(dt) {
     } else {
       // ---- air / partial-air pitch control: gas = nose up (negative spin), brake = nose down
       const ctl = (brk ? 1 : 0) - (gas ? 1 : 0);
-      if (ctl !== 0 && grounded < 2) {
-        const nw = car.w + ctl * airT * (grounded === 0 ? 1 : 0.45) * dt;
+      const rel0 = grounded > 0 ? car.a - gaSum / grounded : 0;    // nose angle vs ground (negative = up)
+      if (ctl < 0 && grounded >= 2 && rel0 > -0.2) car.w -= airT * 0.2 * dt;   // wheelie assist
+      if (ctl !== 0 && grounded < 2 && !(ctl < 0 && rel0 < -0.45)) {   // gas stops lifting past a safe wheelie
+        const nw = car.w + ctl * airT * (grounded === 0 ? 1 : 0.55) * dt;
         if (Math.abs(nw) <= P.maxSpin || Math.abs(nw) < Math.abs(car.w)) car.w = nw;
       }
     }
@@ -623,7 +685,7 @@ function stepPhysics(dt) {
         if (nitroOn) {
           if (rel < -0.32) car.w += (-0.32 - rel) * 7.5 * dt;
           else if (rel < -0.16 && car.w < 0) car.w *= Math.max(0, 1 - 3.2 * dt);
-        } else if (rel < -0.52) car.w += (-0.52 - rel) * 3.2 * dt;
+        } else if (rel < -0.55) car.w += (-0.55 - rel) * 6.0 * dt;
       } else if (nitroOn && car.w < -2.4) {
         car.w += (-2.4 - car.w) * 2.8 * dt;
       }
@@ -631,6 +693,22 @@ function stepPhysics(dt) {
     if (car.w > 14) car.w = 14; else if (car.w < -14) car.w = -14;
     if (car.vx > 1800) car.vx = 1800; else if (car.vx < -1800) car.vx = -1800;
     if (car.vy > 1800) car.vy = 1800; else if (car.vy < -1800) car.vy = -1800;
+    if (car.assist && STATE.mode === 'driving') {                  // auto-finish a flip once 70% is done
+      const A = car.assist, T = 6.2831853, left = (((Math.atan(terrainSlope(car.x)) - car.a) * A.dir) % T + T) % T;
+      A.t += dt; car.grace = Math.max(car.grace, 0.35);              // no head / roof crash while assisting
+      if (left < 0.15 || left > T - 0.8 || A.t > 0.9) { car.w = 0; car.assist = null; car.rot = 0; car.settle = 1.6; }
+      else {
+        car.w = A.dir * Math.max(4, Math.min(10, left * 7));
+        if (terrainY(car.x) - car.y < 78) car.vy = Math.min(car.vy, -170);   // hop so the hood cannot snag
+      }
+    }
+    if (car.settle > 0 && STATE.mode === 'driving') {              // keep the landing upright after an assisted flip
+      car.settle -= dt;
+      if (car.grounded > 0 || !(INPUT.gas || INPUT.brake)) {        // pedals in the air still start the next flip
+        const d = Math.atan(terrainSlope(car.x)) - car.a, err = Math.atan2(Math.sin(d), Math.cos(d));
+        car.w += (err * 6 - car.w) * Math.min(1, 9 * dt); car.grace = Math.max(car.grace, 0.2);
+      }
+    }
     car.x += car.vx * dt; car.y += car.vy * dt; car.a += car.w * dt;
   }
   if (car.x < -340) { car.x = -340; if (car.vx < 0) car.vx = 0; }
@@ -638,16 +716,16 @@ function stepPhysics(dt) {
   const da = car.a - car.pa;
   if (car.air) {
     car.airT += dt; car.groundT = 0;
-    if (car.airT > 0.15) {
+    if (car.airT > 0.15 && !car.assist) {
       car.rot += da;
-      if (Math.abs(car.rot) >= 5.7) { car.flipsPending++; car.flipDir = car.rot > 0 ? 1 : -1; car.rot -= Math.sign(car.rot) * 6.2832; }
+      if (Math.abs(car.rot) >= 4.4) { car.flipsPending++; car.flipDir = car.rot > 0 ? 1 : -1; car.assist = { dir: car.flipDir, t: 0 }; car.rot = 0; }
     }
   } else {
     car.airT = 0; car.groundT += dt;
     if (car.groundT > 0.35) {
       if (car.flipsPending > 0) {
         const n = car.flipsPending, g = n * CONFIG.REWARD.flip;
-        STATE.gold += g; STATE.flips += n; car.flipsPending = 0;
+        STATE.gold += g; STATE.flips += n; car.flipsPending = 0; addPopup(car.x, car.y - 50, '+' + g, '#7dd3fc', 'gold');
         try { if (window.MISSIONS && MISSIONS.report) MISSIONS.report('flips', n, false); } catch (e) { /* ignore */ }
         if (STATE.runStats) STATE.runStats.gold += g;
         if (typeof AudioFx !== 'undefined' && AudioFx.play) AudioFx.play('flip');
@@ -765,11 +843,65 @@ function stepPhysics(dt) {
     }
   }
 }
+// pickup popups + HUD counter pulse (timed by STATE.clock, so they freeze while paused)
+function clearPopups() { STATE.popups = []; STATE.pulse = {}; }
+function addPopup(x, y, text, color, key) {
+  const a = STATE.popups || (STATE.popups = []);
+  a.push({ x: x, y: y, text: text, color: color, born: STATE.clock });
+  if (a.length > 14) a.shift();
+  (STATE.pulse || (STATE.pulse = {}))[key] = STATE.clock;
+}
+function pulseScale(key, amp) {
+  const t0 = STATE.pulse ? STATE.pulse[key] : undefined, age = t0 === undefined ? -1 : STATE.clock - t0;
+  return age >= 0 && age < 0.3 ? 1 + amp * Math.sin(age / 0.3 * Math.PI) : 1;
+}
+function drawPopups() {
+  const a = STATE.popups; if (!a || !a.length) return;
+  const cam = STATE.cam, z = cam.z;
+  ctx.save(); ctx.font = '800 15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif'; ctx.textAlign = 'center'; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.55)';
+  for (let i = a.length - 1; i >= 0; i--) {
+    const q = a[i], k = (STATE.clock - q.born) / 0.9;
+    if (!(k >= 0 && k < 1)) { a.splice(i, 1); continue; }
+    const x = V.W * V.ax + (q.x - cam.x) * z + SHK.x, y = V.H * V.ay + (q.y - cam.y) * z + SHK.y - 14 - 38 * k * (2 - k);
+    ctx.globalAlpha = 1 - k * k; ctx.strokeText(q.text, x, y); ctx.fillStyle = q.color; ctx.fillText(q.text, x, y);
+  }
+  ctx.restore();
+}
+// ground shadow: projected straight down onto the terrain, shrinking / fading with height
+function drawShadow(x, y, rest, halfW, alpha) {
+  const gy = terrainY(x), k = 1 - smooth(0, 280, Math.max(0, gy - y - rest)), sc = 0.45 + 0.55 * k;
+  ctx.save(); ctx.translate(x, gy + 2); ctx.rotate(Math.atan2(terrainY(x + 20) - terrainY(x - 20), 40));
+  ctx.fillStyle = 'rgba(0,0,0,' + ((0.08 + 0.26 * k) * alpha) + ')';
+  ctx.beginPath(); ctx.ellipse(0, 0, halfW * sc, 6 * sc, 0, 0, 6.2832); ctx.fill(); ctx.restore();
+}
+function drawShadows(p) {
+  const P = CONFIG.CAR, cid = STATE.runMods ? STATE.runMods.chassisId : 'starter';
+  drawShadow(p.x, p.y, P.attachY + P.susLen + P.wheelR - 7, cid === 'monster' ? 66 : cid === 'moto' ? 46 : 58, 1);
+  const tx = STATE.tx; if (!tx || tx.enemy.a <= 0.01) return;
+  const e = tx.enemy, ep = enemyPose(e);
+  drawShadow(ep.x, ep.y, 47 * e.s, (e.boss ? 72 : 58) * e.s, Math.min(1, e.a));
+}
+// flip progress ring: fills toward one full flip; turns solid green once a flip is banked
+function drawFlipArc(p) {
+  const car = STATE.car; if (STATE.mode !== 'driving' || !car.air || car.airT <= 0.15) return;
+  const done = car.flipsPending > 0, dir = done ? car.flipDir : (car.rot < 0 ? -1 : 1), r = car.rot * dir;
+  if (!done && r < 0.35) return;
+  const k = Math.max(0, Math.min(1, r / 4.4)), R = 76, a0 = -Math.PI / 2;
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineWidth = 3;
+  ctx.strokeStyle = done ? 'rgba(74,222,128,.8)' : 'rgba(255,255,255,.18)';
+  ctx.beginPath(); ctx.arc(p.x, p.y - 8, R, 0, 6.2832); ctx.stroke();
+  if (k > 0.01) {
+    ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(125,211,252,.85)';
+    ctx.beginPath(); ctx.arc(p.x, p.y - 8, R, a0, a0 + dir * k * 6.2832, dir < 0); ctx.stroke();
+  }
+  ctx.restore();
+}
 function collectPickups(dt) {
   const car = STATE.car, items = TERRAIN.items;
   const magOn = STATE.mode === 'driving' && activeBoosts.magnet > 0;
   const scan = magOn ? 320 : 100, magR = 240, magR2 = magR * magR;
   const stepDt = dt || CONFIG.DT, tx = car.x, ty = car.y - 6;
+  let pulled = false;
   for (let i = itemLB(car.x - scan); i < items.length && items[i].x < car.x + scan; i++) {
     const it = items[i]; if (it.got) continue;
     let dx = it.x - car.x, dy = it.y - car.y;
@@ -778,7 +910,7 @@ function collectPickups(dt) {
       if (d2 < magR2 && d2 > 25) {
         if (it.ox === undefined) { it.ox = it.x; it.oy = it.y; }
         const d = Math.sqrt(d2), pull = Math.min(1, stepDt * (7.5 + (1 - d / magR) * 11));
-        it.x += mdx * pull; it.y += mdy * pull;
+        it.x += mdx * pull; it.y += mdy * pull; pulled = true;
         dx = it.x - car.x; dy = it.y - car.y;
       }
     }
@@ -787,10 +919,11 @@ function collectPickups(dt) {
     for (let j = 0; j < 2 && !hit; j++) { const w = car.wheels[j]; dx = it.x - w.wx; dy = it.y - w.wy; if (dx * dx + dy * dy < 30 * 30) hit = true; }
     if (!hit) continue;
     it.got = true;
-    if (it.t === 'coin') { STATE.gold += CONFIG.REWARD.coin; if (STATE.runStats) STATE.runStats.gold += CONFIG.REWARD.coin; try { if (window.MISSIONS && MISSIONS.report) MISSIONS.report('coins', 1, false); } catch (e) { /* ignore */ } burst(it.x, it.y, '#ffd23f', 5, 70); }
-    else if (it.t === 'gem') { STATE.gems = (Math.floor(STATE.gems) || 0) + 1; if (STATE.runStats) STATE.runStats.gems = (STATE.runStats.gems || 0) + 1; try { if (typeof AudioFx !== 'undefined' && AudioFx.play) AudioFx.play('gem'); } catch (e) { /* ignore */ } burst(it.x, it.y, '#67e8f9', 9, 105); burst(it.x, it.y, '#e0faff', 4, 65); }
-    else { STATE.fuel = STATE.fuelMax; try { if (window.MISSIONS && MISSIONS.report) MISSIONS.report('fuel', 1, false); } catch (e) { /* ignore */ } burst(it.x, it.y, '#ff6a55', 8, 90); toast('+YAKIT', '#ff7a66'); }
+    if (it.t === 'coin') { STATE.gold += CONFIG.REWARD.coin; if (STATE.runStats) STATE.runStats.gold += CONFIG.REWARD.coin; try { if (window.MISSIONS && MISSIONS.report) MISSIONS.report('coins', 1, false); } catch (e) { /* ignore */ } burst(it.x, it.y, '#ffd23f', 5, 70); addPopup(it.x, it.y, '+' + CONFIG.REWARD.coin, '#ffd23f', 'gold'); }
+    else if (it.t === 'gem') { STATE.gems = (Math.floor(STATE.gems) || 0) + 1; if (STATE.runStats) STATE.runStats.gems = (STATE.runStats.gems || 0) + 1; try { if (typeof AudioFx !== 'undefined' && AudioFx.play) AudioFx.play('gem'); } catch (e) { /* ignore */ } burst(it.x, it.y, '#67e8f9', 9, 105); burst(it.x, it.y, '#e0faff', 4, 65); addPopup(it.x, it.y, '+1 \ud83d\udc8e', '#a5f3fc', 'gem'); }
+    else { const gained = Math.round(100 * Math.max(0, 1 - STATE.fuel / STATE.fuelMax)); addPopup(it.x, it.y, '+%' + gained, '#ff8a75', 'fuel'); STATE.fuel = STATE.fuelMax; try { if (window.MISSIONS && MISSIONS.report) MISSIONS.report('fuel', 1, false); } catch (e) { /* ignore */ } burst(it.x, it.y, '#ff6a55', 8, 90); toast('+YAKIT', '#ff7a66'); }
   }
+  if (pulled) items.sort(function (u, v) { return u.x - v.x; });   // itemLB / drawItems need x order
 }
 function updateFuel(dt) {
   const car = STATE.car, F = CONFIG.FUEL;
@@ -810,11 +943,25 @@ function updateFuel(dt) {
 
 // === [MODULE: RENDERER] ===
 const cv = document.getElementById('game'), ctx = cv.getContext('2d');
-const V = { W: 800, H: 400, dpr: 1, ax: 0.36, ay: 0.6 };
+const V = { W: 800, H: 400, dpr: 1, ax: 0.36, ay: 0.6, safe: { t: 0, r: 0, b: 0, l: 0 }, probe: null };
+const SHK = { x: 0, y: 0 };                                       // arena shake: world-camera offset in CSS px (HUD never moves)
 function resize() {
   V.dpr = Math.min(window.devicePixelRatio || 1, 2.5);
   V.W = cv.clientWidth || window.innerWidth; V.H = cv.clientHeight || window.innerHeight;
   cv.width = Math.round(V.W * V.dpr); cv.height = Math.round(V.H * V.dpr);
+  readSafeInsets();
+}
+function readSafeInsets() {                                        // env(safe-area-inset-*) in CSS px for canvas HUD placement
+  try {
+    let pr = V.probe;
+    if (!pr) {
+      pr = V.probe = document.createElement('div');
+      pr.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';
+      document.body.appendChild(pr);
+    }
+    const cs = getComputedStyle(pr);
+    V.safe = { t: parseFloat(cs.paddingTop) || 0, r: parseFloat(cs.paddingRight) || 0, b: parseFloat(cs.paddingBottom) || 0, l: parseFloat(cs.paddingLeft) || 0 };
+  } catch (e) { V.safe = V.safe || { t: 0, r: 0, b: 0, l: 0 }; }
 }
 function rr(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
 function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
@@ -880,8 +1027,8 @@ function breakCarRoof(car, cid, ix, iy, nx, ny, depth) {
     const up = 130 + Math.random() * 190;
     car.roofDebris.push({
       x: wx, y: wy,
-      vx: car.vx * 0.45 + nx * up + spread,
-      vy: car.vy * 0.45 + ny * up - 65 - Math.random() * 90,
+      vx: car.vx * 0.45 + nxx * up + spread,
+      vy: car.vy * 0.45 + nyy * up - 65 - Math.random() * 90,
       a: car.a + (Math.random() - 0.5) * 0.8,
       w: (Math.random() < 0.5 ? -1 : 1) * (4.5 + Math.random() * 8.5),
       kind: kind, w0: w, h0: h, col: col, col2: col2, col3: col3,
@@ -907,6 +1054,7 @@ function breakCarRoof(car, cid, ix, iy, nx, ny, depth) {
   burst(ix, iy, pal.glass, 6, 155);
   for (let i = 0; i < 7; i++) dust(ix + (Math.random() - 0.5) * 18, iy, car.vx * 0.5, true);
   try { if (typeof AudioFx !== 'undefined' && AudioFx.play) AudioFx.play('heavy'); } catch (e) { /* ignore */ }
+  try { FEEL.roof(car); } catch (e) { /* ignore */ }
 }
 function drawRoofDebris() {
   const ds = STATE.car && STATE.car.roofDebris;
@@ -957,18 +1105,54 @@ function drawRoofDebris() {
   }
   ctx.restore();
 }
+// #19 finishing blow: slow-mo + world zoom, driven by REAL time (frame() advances t only while active; pause freezes it)
+const FIN = {
+  SLOW: 0.25, HOLD: 0.5, EASE: 0.3, ZOOM: 1.22, IN: 0.14,
+  ar: null, t: 0, x: 0, y: 0,
+  start: function (ar, x, y) { this.ar = ar; this.t = 0; this.x = x; this.y = y; },
+  reset: function () { this.ar = null; this.t = 0; },
+  step: function (dt) {                                             // returns the time scale for this frame
+    const ar = this.ar; if (!ar) return 1;
+    if (STATE.mode !== 'arena' || STATE.arena !== ar || !ar.end) { this.reset(); return 1; }
+    if (ar.hitStop > 0) return 1;                                   // existing hit-stop plays at normal speed first (no 4x stretched freeze)
+    this.t += dt;
+    if (this.t >= this.HOLD + this.EASE) { this.reset(); return 1; }
+    return this.SLOW + (1 - this.SLOW) * smooth(this.HOLD, this.HOLD + this.EASE, this.t);
+  },
+  zoom: function () {
+    if (!this.ar || STATE.mode !== 'arena' || STATE.arena !== this.ar) return 1;
+    return 1 + (this.ZOOM - 1) * smooth(0, this.IN, this.t) * (1 - smooth(this.HOLD - 0.05, this.HOLD + this.EASE, this.t));
+  }
+};
+
+// Y1: speed-based driving camera. One damped factor k (0..1) drives look-ahead and zoom-out; applied in render() only.
+const DCAM = {
+  V0: 60, V1: 450, LOOK: 0.12, ZOUT: 0.10,   // speed window (px/s), max look-ahead (fraction of screen width), max zoom-out
+  k: 0,
+  reset: function () { this.k = 0; },
+  step: function (dt) {                      // dt = 0 while paused, so the camera freezes
+    const driving = STATE.mode === 'driving' && !STATE.tx && STATE.car;
+    const goal = driving ? Math.max(0, Math.min(1, (STATE.car.vx - this.V0) / (this.V1 - this.V0))) : 0;   // reverse = neutral
+    const rate = !driving ? 4 : goal > this.k ? 1.6 : 2.4;
+    this.k += (goal - this.k) * (1 - Math.exp(-dt * rate));
+    if (goal === 0 && this.k < 0.001) this.k = 0;
+  }
+};
+
 function updateVisuals(dt, alpha, simDt) {
   STATE.clock += dt;
   const car = STATE.car, P = CONFIG.CAR;
+  let _landImp = 0;                                                // 2A: strongest wheel impact consumed this frame
   for (let i = 0; i < 2; i++) {
     const w = car.wheels[i];
     w.vis += (w.tComp - w.vis) * Math.min(1, simDt * (w.tComp > w.vis ? 28 : 14));
     if (w.contact) w.spinV = w.vt / P.wheelR;
     else w.spinV += ((INPUT.gas && STATE.fuel > 0 ? 24 : 0) - w.spinV) * Math.min(1, simDt * (INPUT.brake ? 9 : 2.5));
     w.spin += w.spinV * simDt;
-    if (w.impact > 0) { for (let j = 0; j < 5; j++) dust(w.cxp, w.cyp, car.vx, true); w.impact = 0; }
-    if (w.contact && simDt > 0 && (Math.abs(w.vt) > 140 || (INPUT.gas && STATE.fuel > 0))) { w.dust += simDt; if (w.dust > 0.045) { w.dust = 0; dust(w.cxp, w.cyp, w.vt * w.ny * -1 + car.vx * 0, false); } }
+    if (w.impact > 0) { if (w.impact > _landImp) _landImp = w.impact; for (let j = 0; j < 5; j++) dust(w.cxp, w.cyp, car.vx, true); w.impact = 0; }
+    if (w.contact && simDt > 0 && (Math.abs(w.vt) > 140 || (INPUT.gas && STATE.fuel > 0))) { w.dust += simDt; if (w.dust > 0.045) { w.dust = 0; dust(w.cxp, w.cyp, w.vt * w.ny * -1, false); } }
   }
+  if (_landImp > 0 && simDt > 0 && STATE.mode === 'driving') { try { FEEL.land(_landImp); } catch (e) { /* ignore */ } }
   const ps = STATE.particles;
   for (let i = ps.length - 1; i >= 0; i--) { const p = ps[i]; p.life -= dt; if (p.life <= 0) { ps[i] = ps[ps.length - 1]; ps.pop(); continue; } p.x += p.vx * dt; p.y += p.vy * dt; p.vy -= p.g * dt * 0.5; p.r += (p.col === 'dust' ? 14 : 0) * dt; }
   const rd = car && car.roofDebris;
@@ -1013,16 +1197,18 @@ function updateVisuals(dt, alpha, simDt) {
   }
   // forward-biased smooth camera (stage framing overrides it while a checkpoint is active)
   const p = pose(alpha), cam = STATE.cam, sc = stageCamera();
+  DCAM.step(dt);
   let cx, cy, cz, kx, ky, kz, axT = 0.36, ayT = 0.6;
   if (STATE.mode === 'menu') {
     cz = V.H / (9.6 * PPM); cx = -20; cy = terrainY(0) - 22; axT = 0.28; ayT = 0.72;
     kx = 1 - Math.exp(-dt * 6); ky = kx; kz = kx;
   } else if (sc) { cx = sc.x; cy = sc.y; cz = sc.z; axT = sc.ax; ayT = sc.ay; kx = 1 - Math.exp(-dt * 3.2); ky = kx; kz = kx; }
   else {
-    cz = V.H / (CONFIG.VIEW_METERS * PPM) * (1 - 0.07 * Math.min(1, Math.abs(car.vx) / 450));
-    cx = p.x + Math.max(-70, Math.min(230, car.vx * 0.32)); cy = p.y - 6 + Math.max(-70, Math.min(80, car.vy * 0.16));
+    cz = V.H / (CONFIG.VIEW_METERS * PPM);                       // speed zoom / look-ahead live in DCAM
+    cx = p.x; cy = p.y - 6 + Math.max(-70, Math.min(80, car.vy * 0.16));
     kx = 1 - Math.exp(-dt * 5.5); ky = 1 - Math.exp(-dt * 3.6); kz = 1 - Math.exp(-dt * 2);
     if (STATE.tx) { kx = 1 - Math.exp(-dt * 3.2); ky = kx; kz = kx; }   // eased return after the stage camera is released
+    else if (STATE.mode === 'driving' && kx > 0) cx += car.vx * dt * (1 - kx) / kx;   // cancel follow lag so DCAM alone sets the look-ahead
   }
   if (STATE.mode === 'driving' && car && car.shiftFxPend > 0) {
     car.shiftFxPend = 0;
@@ -1147,21 +1333,56 @@ function drawTerrain(xl, xr, yb) {
   const i0 = Math.max(0, Math.floor((xl - T.x0) / S) - 1), i1 = Math.min(n - 1, Math.ceil((xr - T.x0) / S) + 1);
   if (i1 <= i0) return;
   const pal = mapPal(), bands = [[0, pal.bands[0]], [190, pal.bands[1]], [95, pal.bands[2]], [38, pal.bands[3]]], xa = T.x0 + i0 * S, xb = T.x0 + i1 * S;
+  const lx = Math.min(xa, xl), rx = Math.max(xb, xr);              // Y1: flat extension beyond the terrain ends
   for (let b = 0; b < bands.length; b++) {
     const d = bands[b][0];
-    ctx.beginPath(); ctx.moveTo(xa, ys[i0]);
-    for (let i = i0 + 1; i <= i1; i++) ctx.lineTo(T.x0 + i * S, ys[i]);
-    if (d === 0) { ctx.lineTo(xb, yb); ctx.lineTo(xa, yb); } else for (let i = i1; i >= i0; i--) ctx.lineTo(T.x0 + i * S, ys[i] + d);
+    ctx.beginPath(); ctx.moveTo(lx, ys[i0]);
+    for (let i = i0; i <= i1; i++) ctx.lineTo(T.x0 + i * S, ys[i]);
+    ctx.lineTo(rx, ys[i1]);
+    if (d === 0) { ctx.lineTo(rx, yb); ctx.lineTo(lx, yb); } else { ctx.lineTo(rx, ys[i1] + d); for (let i = i1; i >= i0; i--) ctx.lineTo(T.x0 + i * S, ys[i] + d); ctx.lineTo(lx, ys[i0] + d); }
     ctx.closePath(); ctx.fillStyle = bands[b][1]; ctx.fill();
   }
   ctx.save(); ctx.strokeStyle = pal.strata; ctx.lineWidth = 2.5; ctx.setLineDash([26, 18]);
-  for (let o = 0; o < 2; o++) { const off = o ? 140 : 66; ctx.beginPath(); ctx.moveTo(xa, ys[i0] + off); for (let i = i0 + 1; i <= i1; i++) ctx.lineTo(T.x0 + i * S, ys[i] + off); ctx.stroke(); }
+  for (let o = 0; o < 2; o++) { const off = o ? 140 : 66; ctx.beginPath(); ctx.moveTo(lx, ys[i0] + off); for (let i = i0; i <= i1; i++) ctx.lineTo(T.x0 + i * S, ys[i] + off); ctx.lineTo(rx, ys[i1] + off); ctx.stroke(); }
   ctx.restore();
   ctx.lineJoin = 'round';
-  ctx.beginPath(); ctx.moveTo(xa, ys[i0] + 4); for (let i = i0 + 1; i <= i1; i++) ctx.lineTo(T.x0 + i * S, ys[i] + 4);
+  ctx.beginPath(); ctx.moveTo(lx, ys[i0] + 4); for (let i = i0; i <= i1; i++) ctx.lineTo(T.x0 + i * S, ys[i] + 4); ctx.lineTo(rx, ys[i1] + 4);
   ctx.strokeStyle = pal.lip1; ctx.lineWidth = 14; ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(xa, ys[i0] + 0.5); for (let i = i0 + 1; i <= i1; i++) ctx.lineTo(T.x0 + i * S, ys[i] + 0.5);
+  ctx.beginPath(); ctx.moveTo(lx, ys[i0] + 0.5); for (let i = i0; i <= i1; i++) ctx.lineTo(T.x0 + i * S, ys[i] + 0.5); ctx.lineTo(rx, ys[i1] + 0.5);
   ctx.strokeStyle = pal.lip2; ctx.lineWidth = 4.5; ctx.stroke();
+}
+// Y4: per-map best-distance flag. The target is frozen at run start (bestMeters keeps growing while you drive)
+function newRecord() {
+  const m = Math.floor((STATE.bestMeters && STATE.bestMeters[STATE.selectedMap]) || 0);
+  return m >= 100 ? { m: m, done: false } : null;
+}
+function checkRecord() {
+  const r = STATE.record, car = STATE.car;
+  if (!r || r.done || car.x <= r.m * PPM) return;
+  r.done = true;
+  ['#ffd23f', '#ff5a82', '#34d399', '#7dd3fc'].forEach(function (c) { burst(car.x, car.y - 50, c, 8, 190); });
+  toast('YENİ REKOR!', '#ffd23f');
+  try { AudioFx.play('record'); } catch (e) { /* ignore */ }
+  try { GARAGE.trackMaps(); SAVE.save(); } catch (e) { /* ignore */ }   // one write here; the normal 600 ms poll covers the rest
+}
+function drawRecordFlag(xl, xr) {
+  const r = STATE.record; if (!r || STATE.mode === 'menu') return;
+  const z = STATE.cam.z || 1, fs = 13 / z, label = 'REKOR \u2014 ' + r.m.toLocaleString('tr-TR') + ' m';
+  ctx.save(); ctx.font = '800 ' + fs + 'px system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
+  const half = ctx.measureText(label).width / 2 + 7 / z, clear = 70 + half;
+  let x = r.m * PPM;
+  for (let i = 0; i < STATE.gates.length; i++) {                     // nudge off a gate (label keeps the true distance)
+    const g = STATE.gates[i];
+    if (Math.abs(x - g.x) < clear) { x = x > g.x ? g.x + clear : g.x - clear; break; }
+  }
+  if (x + half > xl && x - half < xr) {
+    const y = terrainY(x), top = y - 112;
+    ctx.fillStyle = '#e8edf5'; ctx.fillRect(x - 2, top, 4, 114);
+    ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.moveTo(x + 2, top + 24); ctx.lineTo(x + 36, top + 36); ctx.lineTo(x + 2, top + 50); ctx.closePath(); ctx.fill();
+    rr(x - half, top - 20 / z, half * 2, 20 / z, 6 / z); ctx.fillStyle = 'rgba(8,14,26,.82)'; ctx.fill(); ctx.strokeStyle = '#ffd23f'; ctx.lineWidth = 1.5 / z; ctx.stroke();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#ffe58a'; ctx.fillText(label, x, top - 10 / z);
+  }
+  ctx.restore();
 }
 function drawStart() {
   const x = -90, y = terrainY(x);
@@ -3039,20 +3260,38 @@ function drawCar(p) {
   }
   ctx.restore();
 }
+let _pillL = 0;                                                    // left edge (CSS px) of the gold/gem pills, shared with the arena HP bars
+function hudU() { return Math.max(0.9, Math.min(1.35, V.H / 430)); }   // 2A: floor 0.9 keeps 11-unit labels >= 10 CSS px at 320 px height
 function drawHUD() {
-  const W = V.W, H = V.H, u = Math.max(0.8, Math.min(1.35, H / 430)), w = W / u, car = STATE.car;
+  const W = V.W, H = V.H, u = hudU(), w = W / u, car = STATE.car, arenaHud = STATE.mode === 'arena';
   ctx.save(); ctx.scale(u, u);
   const dist = Math.max(0, car.x / PPM);
   let next = null, prev = 0;
   for (let i = 0; i < STATE.gates.length; i++) { if (!STATE.gates[i].hit) { next = STATE.gates[i]; break; } prev = STATE.gates[i].meter; }
+  if (!arenaHud) {                                                 // arena swaps these driving-only panels for the larger HP bars (ARENA.draw)
+  const f11 = Math.max(11, 10 / u);                                // min 10 CSS px for small labels
+  ctx.save(); ctx.translate(Math.max(0, V.safe.l / u - 10), Math.max(0, V.safe.t / u - 8));   // notch / safe-area offset for the left panels
+  if (STATE.mode === 'driving') {                                  // shrink the panels if they would run under the boost buttons
+    const vh = window.innerHeight || V.H, bb = Math.max(38, Math.min(44, vh * 0.108)), half = (3 * bb + 2 * Math.max(6, Math.min(10, W * 0.014))) / 2;
+    const k = Math.max(0.8, Math.min(1, ((W / 2 - half - 6) / u - Math.max(0, V.safe.l / u - 10) - 10) / 200));
+    ctx.translate(10, 8); ctx.scale(k, k); ctx.translate(-10, -8);
+  }
+  const wAge = STATE.mode === 'driving' && next && typeof next.warnAt === 'number' ? STATE.clock - next.warnAt : -1, wOn = wAge >= 0 && wAge < 2.4;
+  const wK = wOn ? Math.abs(Math.sin(wAge / 0.6 * Math.PI)) : 0;
+  ctx.save(); ctx.translate(110, 36); ctx.scale(1 + 0.04 * wK, 1 + 0.04 * wK); ctx.translate(-110, -36);
   rr(10, 8, 200, 56, 10); ctx.fillStyle = 'rgba(8,14,26,.58)'; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.16)'; ctx.lineWidth = 1; ctx.stroke();
   txt(Math.floor(dist) + ' m', 20, 34, 24, '#fff');
   if (next) {
-    txt('HEDEF ' + next.meter + ' m \u00B7 ' + (next.boss ? 'BOSS' : 'MINI-BOSS'), 20, 50, 11, next.boss ? '#ff7a9a' : '#ffc860');
-    txt(Math.max(0, Math.ceil(next.meter - dist)) + ' m', 200, 50, 11, '#cfe0f5', 'right');
+    const tL = 'HEDEF ' + next.meter + ' m \u00B7 ' + (next.boss ? 'BOSS' : 'MINI-BOSS'), tR = Math.max(0, Math.ceil(next.meter - dist)) + ' m';
+    ctx.font = '700 ' + f11 + 'px system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
+    const need = ctx.measureText(tL).width + ctx.measureText(tR).width + 8, fz = need > 180 ? Math.max(9.5 / u, f11 * 180 / need) : f11;   // shrink only if the two labels would collide
+    txt(tL, 20, 50, fz, next.boss ? '#ff7a9a' : '#ffc860');
+    txt(tR, 200, 50, fz, '#cfe0f5', 'right');
     ctx.fillStyle = 'rgba(255,255,255,.15)'; ctx.fillRect(20, 55, 180, 3); ctx.fillStyle = next.boss ? '#ff5a82' : '#ffb020';
     ctx.fillRect(20, 55, 180 * Math.max(0, Math.min(1, (dist - prev) / (next.meter - prev))), 3);
   } else txt('HARİTA TEMİZ \u00B7 SONSUZ', 20, 50, 11, '#9be8b0');
+  if (wOn) { rr(10, 8, 200, 56, 10); ctx.lineWidth = 1.5 + 1.5 * wK; ctx.strokeStyle = 'rgba(' + (next.boss ? '255,90,130,' : '255,176,32,') + (0.3 + 0.7 * wK) + ')'; ctx.stroke(); ctx.lineWidth = 1; }
+  ctx.restore();
   // fuel
   const fr = Math.max(0, STATE.fuel / STATE.fuelMax);
   const inDriveFuel = STATE.mode === 'driving';
@@ -3061,20 +3300,39 @@ function drawHUD() {
   const barCol = crit15 ? (fPulse > 0.45 ? '#ef4444' : '#fca5a5') : low25 ? (fPulse > 0.45 ? '#f59e0b' : '#fde047') : (fr > 0.5 ? '#34d399' : '#facc15');
   const boxStroke = crit15 ? 'rgba(239,68,68,' + (0.45 + 0.55 * fPulse) + ')' : low25 ? 'rgba(245,158,11,' + (0.35 + 0.55 * fPulse) + ')' : 'rgba(255,255,255,.16)';
   const lblCol = crit15 ? (fPulse > 0.45 ? '#fecaca' : '#ff6b6b') : low25 ? (fPulse > 0.45 ? '#fde68a' : '#f59e0b') : '#cfe0f5';
+  const fs = pulseScale('fuel', 0.06); ctx.save(); ctx.translate(110, 83); ctx.scale(fs, fs); ctx.translate(-110, -83);
   rr(10, 70, 200, 26, 10); ctx.fillStyle = 'rgba(8,14,26,.58)'; ctx.fill(); ctx.lineWidth = (low25 || crit15) ? 1.6 : 1; ctx.strokeStyle = boxStroke; ctx.stroke(); ctx.lineWidth = 1;
   rr(18, 76, 13, 14, 3); ctx.fillStyle = '#d8332a'; ctx.fill(); ctx.fillStyle = '#2b2b2b'; ctx.fillRect(21, 73, 6, 4);
   rr(40, 77, 130, 12, 6); ctx.fillStyle = 'rgba(255,255,255,.14)'; ctx.fill();
   if (fr > 0.01) { rr(40, 77, Math.max(8, 130 * fr), 12, 6); ctx.fillStyle = barCol; ctx.fill(); }
-  txt(Math.ceil(fr * 100) + '%', 200, 88, 11, lblCol, 'right');
-  // gold + gems (top-right, left of the Pause/Restart icons; clickable chest count lives in #lootbadge)
-  const rx = w - 104 / u;
-  rr(rx - 92, 8, 92, 30, 10); ctx.fillStyle = 'rgba(8,14,26,.58)'; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.16)'; ctx.stroke();
-  ctx.save(); ctx.font = '17px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff'; ctx.fillText('\ud83e\ude99', rx - 76, 24); ctx.restore();
-  txt(String(STATE.gold), rx - 8, 29, 17, '#fff', 'right');
-  const gx = rx - 98;
-  rr(gx - 68, 8, 68, 30, 10); ctx.fillStyle = 'rgba(8,14,26,.58)'; ctx.fill(); ctx.strokeStyle = 'rgba(103,232,249,.32)'; ctx.lineWidth = 1; ctx.stroke();
-  ctx.save(); ctx.font = '16px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff'; ctx.fillText('\ud83d\udc8e', gx - 52, 24); ctx.restore();
-  txt(String(Math.floor(STATE.gems) || 0), gx - 8, 29, 16, '#cffafe', 'right');
+  txt(Math.ceil(fr * 100) + '%', 200, 88, f11, lblCol, 'right');
+  ctx.restore();
+  ctx.restore();
+  }
+  // gold + gems: compact stacked pills in CSS px, right-aligned just left of the Pause/Restart icons and clear of the centred boost buttons
+  ctx.save(); ctx.scale(1 / u, 1 / u);
+  {
+    const sw = V.W, vhp = window.innerHeight || V.H, nb = (typeof BOOST_KEYS !== 'undefined' ? BOOST_KEYS.length : 3);
+    const bBtn = Math.max(38, Math.min(44, vhp * 0.108)), bGap = Math.max(6, Math.min(10, sw * 0.014)), bHalf = (nb * bBtn + (nb - 1) * bGap) / 2;
+    const boostR = STATE.mode === 'driving' ? sw / 2 + bHalf : 0;
+    const edge = sw - (Math.max(10, V.safe.r) + 48 + 40) - 6, top = Math.max(8, V.safe.t), ph = 21;
+    _pillL = sw;
+    const pill = function (y, icon, val, col, stroke, key) {
+      ctx.font = '800 14px system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
+      const tw = ctx.measureText(val).width, room = edge - (boostR + 6), below = room < 56;
+      const pw = Math.min(below ? 120 : room, Math.max(56, Math.min(120, 8 + 16 + 5 + tw + 8))), x = below ? sw - Math.max(10, V.safe.r) - pw : edge - pw;
+      if (below) y += 48;
+      if (x < _pillL) _pillL = x;
+      const ps = pulseScale(key, 0.14); ctx.save(); ctx.translate(x + pw / 2, y + ph / 2); ctx.scale(ps, ps); ctx.translate(-x - pw / 2, -y - ph / 2);
+      rr(x, y, pw, ph, 9); ctx.fillStyle = 'rgba(8,14,26,.58)'; ctx.fill(); ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.stroke();
+      ctx.save(); ctx.font = '13px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff'; ctx.fillText(icon, x + 15, y + ph / 2 + 1); ctx.restore();
+      ctx.font = '800 14px system-ui,-apple-system,Segoe UI,Roboto,sans-serif'; ctx.textAlign = 'right'; ctx.fillStyle = col; ctx.fillText(val, x + pw - 8, y + ph - 6, pw - 33);
+      ctx.restore();
+    };
+    pill(top, '\ud83e\ude99', String(STATE.gold), '#fff', 'rgba(255,255,255,.16)', 'gold');
+    pill(top + ph + 4, '\ud83d\udc8e', String(Math.floor(STATE.gems) || 0), '#cffafe', 'rgba(103,232,249,.32)', 'gem');
+  }
+  ctx.restore();
   // toasts (punchier scale-in / fade-out animation for flip & fuel polish)
   for (let i = 0; i < STATE.toasts.length; i++) {
     const t = STATE.toasts[i];
@@ -3082,7 +3340,7 @@ function drawHUD() {
     const outK = Math.min(1, (t.dur - t.t) / 0.42);
     const a = inK * outK;
     const pop = t.t < 0.22 ? (0.72 + 0.44 * Math.sin((t.t / 0.22) * 1.5708)) : (1.16 - 0.16 * Math.min(1, (t.t - 0.22) / 0.18));
-    const ty = 78 + i * 24 - Math.min(14, t.t * 18);
+    const ty = 78 + (arenaHud ? 38 : 0) + i * 24 - Math.min(14, t.t * 18);
     ctx.save();
     ctx.globalAlpha = Math.max(0, a);
     ctx.translate(w / 2, ty);
@@ -3094,7 +3352,7 @@ function drawHUD() {
     ctx.restore();
   }
   // D2 analog RPM tachometer (lower-center safe zone, driving mode only)
-  if (STATE.mode === 'driving' && car) drawTachometer(w, H / u, car);
+  if (STATE.mode === 'driving' && car) drawTachometer(w, H / u - Math.max(0, V.safe.b - 12) / u, car);
   ctx.restore();
 }
 let _tachRpm = 0.17, _tachT = 0;
@@ -3107,11 +3365,12 @@ function drawTachometer(vw, vh, car) {
   const shifting = car.shiftTimer > 0;
   const red = rpm >= 0.85;
   const pul = red ? 0.5 + 0.5 * Math.sin(STATE.clock * 18) : 0;
-  const r = 34, cx = vw * 0.5, cy = vh - r - 12;
+  const hu = hudU(), tk = Math.max(1, Math.min(1.3, 1 / hu)), fnum = Math.max(7.5, 8.5 / (hu * tk)), fdev = Math.max(6.5, 7 / (hu * tk));   // 2A: dial grows slightly on short screens, digits stay >= ~8 CSS px
+  const r = 34, cx = vw * 0.5, cy = vh - r * tk - 12;
   const a0 = 0.75 * Math.PI, sweep = 1.5 * Math.PI, aEnd = a0 + sweep, aCur = a0 + sweep * rpm;
 
   ctx.save();
-  ctx.translate(cx, cy);
+  ctx.translate(cx, cy); ctx.scale(tk, tk);
 
   // Subtle redline outer glow pulse
   if (red) {
@@ -3172,13 +3431,13 @@ function drawTachometer(vw, vh, car) {
     ctx.strokeStyle = inRed ? (red ? '#ff7a7a' : '#ef4444') : (maj ? 'rgba(241,245,249,.86)' : 'rgba(148,163,184,.55)');
     ctx.stroke();
     if (maj && (i === 0 || i === 4 || i === 8 || i === 12 || i === 16)) {
-      const rl = r - 16.8;
-      txt(String(i >> 1), cs * rl, sn * rl + 2.3, 6.2, inRed ? '#fca5a5' : 'rgba(203,213,225,.78)', 'center', '800');
+      const rl = r - 16.2;
+      txt(String(i >> 1), cs * rl, sn * rl + fnum * 0.37, fnum, inRed ? '#fca5a5' : 'rgba(226,232,240,.92)', 'center', '800');
     }
   }
 
   // Gear readout badge (1–5) & RPM micro label in lower cavity
-  txt('DEVİR', 0, -9, 5.2, 'rgba(148,163,184,.72)', 'center', '700');
+  txt('DEVİR', 0, -7.5, fdev, 'rgba(176,190,208,.85)', 'center', '700');
   rr(-10, 9.5, 20, 15.5, 4);
   ctx.fillStyle = shifting ? 'rgba(245,158,11,.28)' : red ? 'rgba(239,68,68,.25)' : 'rgba(15,23,42,.9)';
   ctx.fill();
@@ -3222,11 +3481,13 @@ function drawBanner() {
     const by = y + h + 8 * u, bw = 236 * u, n = s.chests.length;
     rr(W / 2 - bw / 2, by, bw, 32 * u, 11 * u); ctx.fillStyle = 'rgba(8,14,26,.85)'; ctx.fill(); ctx.strokeStyle = rgba(c, 0.85); ctx.lineWidth = 1.5; ctx.stroke();
     txt('SANDIKLAR', W / 2 - bw / 2 + 14 * u, by + 20 * u, 12 * u, '#d3e0f2', 'left', '800');
+    const room = bw - 38 * u - ctx.measureText('SANDIKLAR').width;    // ctx.font is still the label font
+    const step = n > 1 ? Math.min(31 * u, (room - 22 * u) / (n - 1)) : 31 * u, iw = Math.min(22 * u, step * 0.8);
     for (let i = 0; i < n; i++) {
-      const cx = W / 2 + bw / 2 - 16 * u - 22 * u - (n - 1 - i) * 31 * u, by2 = by + 8 * u;
-      rr(cx, by2 + 5 * u, 22 * u, 14 * u, 3 * u); ctx.fillStyle = CONFIG.CHEST_TYPES[s.chests[i]].color; ctx.fill();
-      rr(cx, by2, 22 * u, 8 * u, 3 * u); ctx.fillStyle = 'rgba(255,255,255,.38)'; ctx.fill();
-      ctx.fillStyle = '#10141a'; ctx.fillRect(cx + 9 * u, by2 + 8 * u, 4 * u, 5 * u);
+      const cx = W / 2 + bw / 2 - 16 * u - iw - (n - 1 - i) * step, by2 = by + 8 * u;
+      rr(cx, by2 + 5 * u, iw, 14 * u, 3 * u); ctx.fillStyle = CONFIG.CHEST_TYPES[s.chests[i]].color; ctx.fill();
+      rr(cx, by2, iw, 8 * u, 3 * u); ctx.fillStyle = 'rgba(255,255,255,.38)'; ctx.fill();
+      ctx.fillStyle = '#10141a'; ctx.fillRect(cx + iw / 2 - 2 * u, by2 + 8 * u, 4 * u, 5 * u);
     }
   }
   ctx.restore();
@@ -3262,30 +3523,40 @@ function drawSpeedLines() {
   }
   ctx.restore();
 }
+// Y5: single gate for the low-fuel visual + engine sputter
+function lowFuelOn() {
+  if (STATE.mode !== 'driving' || STATE.paused || !(STATE.fuelMax > 0) || isPortrait() || (window.GARAGE && GARAGE.isOpen)) return false;
+  const fr = STATE.fuel / STATE.fuelMax;
+  return fr > 0 && fr < 0.20;
+}
 function drawLowFuelVignette() {
-  if (STATE.mode !== 'driving' || STATE.paused || !(STATE.fuelMax > 0)) return;
-  const fr = Math.max(0, STATE.fuel / STATE.fuelMax);
-  if (fr >= 0.15) return;
-  const W = V.W, H = V.H, pul = 0.5 + 0.5 * Math.sin(STATE.clock * 11.5);
-  const alpha = (0.16 + 0.18 * pul) * Math.min(1, (0.15 - fr) / 0.10 + 0.35);
-  const gr = ctx.createRadialGradient(W * 0.5, H * 0.5, Math.min(W, H) * 0.32, W * 0.5, H * 0.5, Math.max(W, H) * 0.68);
-  gr.addColorStop(0, 'rgba(220,38,38,0)');
-  gr.addColorStop(1, 'rgba(220,38,38,' + alpha.toFixed(3) + ')');
+  if (!lowFuelOn()) return;
+  const fr = STATE.fuel / STATE.fuelMax, W = V.W, H = V.H, pul = 0.5 + 0.5 * Math.sin(STATE.clock * (fr < 0.15 ? 11.5 : 6.5));
+  const rgb = fr < 0.15 ? '220,38,38' : '245,158,11', alpha = 0.10 + 0.20 * pul + 0.06 * (1 - fr / 0.20);
+  const gr = ctx.createRadialGradient(W * 0.5, H * 0.5, Math.min(W, H) * 0.34, W * 0.5, H * 0.5, Math.max(W, H) * 0.68);
+  gr.addColorStop(0, 'rgba(' + rgb + ',0)');
+  gr.addColorStop(1, 'rgba(' + rgb + ',' + alpha.toFixed(3) + ')');
   ctx.save(); ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H); ctx.restore();
 }
 function render(alpha) {
-  const W = V.W, H = V.H, d = V.dpr, cam = STATE.cam, z = cam.z, p = pose(alpha);
+  let W = V.W, H = V.H, d = V.dpr, cam = STATE.cam, z = cam.z, p = pose(alpha);
   ctx.setTransform(d, 0, 0, d, 0, 0);
+  const _ar = STATE.arena, _sh = (STATE.mode === 'arena' && _ar && !STATE.paused && _ar.shake > 0.15) ? _ar.shake : 0;
+  SHK.x = _sh ? (Math.random() * 2 - 1) * _sh : 0; SHK.y = (_sh ? (Math.random() * 2 - 1) * _sh : 0) + FEEL.offY();   // 2A: landing / roof-break camera dip rides on the same world offset (no canvas re-copy)
   const pal = mapPal();
   drawSky();
   ridge(0.05, 0.62, 56, 190, pal.ridges[0], 0.5); ridge(0.12, 0.7, 44, 140, pal.ridges[1], 2.2); ridge(0.22, 0.78, 34, 100, pal.ridges[2], 4.1); ridge(0.38, 0.86, 26, 70, pal.ridges[3], 1.3);
-  ctx.setTransform(d * z, 0, 0, d * z, d * (W * V.ax - cam.x * z), d * (H * V.ay - cam.y * z));
+  const fk = FIN.zoom(), cx0 = cam.x, cy0 = cam.y, cz0 = cam.z;    // #19: zoom about the impact point for world passes only (restored below; HUD unscaled)
+  cam.z = z = cz0 * (1 - DCAM.ZOUT * DCAM.k); cam.x = cx0 + DCAM.LOOK * DCAM.k * W / z;   // Y1: after sky/ridges so parallax never swims
+  if (fk > 1) { cam.x = FIN.x - (FIN.x - cam.x) / fk; cam.y = FIN.y - (FIN.y - cy0) / fk; cam.z = z = z * fk; }
+  ctx.setTransform(d * z, 0, 0, d * z, d * (W * V.ax - cam.x * z + SHK.x), d * (H * V.ay - cam.y * z + SHK.y));
   const xl = cam.x - W * V.ax / z - 40, xr = cam.x + W * (1 - V.ax) / z + 40, yb = cam.y + H * (1 - V.ay) / z + 60;
   drawTerrain(xl, xr, yb); drawStart();
   for (let i = 0; i < STATE.gates.length; i++) { const g = STATE.gates[i]; if (g.x > xl - 160 && g.x < xr + 160) drawGate(g); }
-  drawStageBack(); drawItems(xl, xr); drawParticles(); drawEnemy(); drawCar(p); drawRoofDebris();
+  drawRecordFlag(xl, xr); drawStageBack(); drawShadows(p); drawItems(xl, xr); drawParticles(); drawEnemy(); drawCar(p); drawFlipArc(p); drawRoofDebris();
   ctx.setTransform(d, 0, 0, d, 0, 0);
-  drawSpeedLines(); drawStageVignette(); drawLowFuelVignette(); if (STATE.mode !== 'menu') drawHUD(); if (STATE.mode === 'arena') ARENA.draw(); drawBanner();
+  drawSpeedLines(); drawStageVignette(); drawLowFuelVignette(); if (STATE.mode !== 'menu') { drawPopups(); drawHUD(); } if (STATE.mode === 'arena') ARENA.draw(); drawBanner();
+  cam.x = cx0; cam.y = cy0; cam.z = cz0;
 }
 
 // === [MODULE: TRANSFORM_STUB] ===
@@ -3307,11 +3578,11 @@ const WPN_MOUNT = {
 function wpnMount() { const c = STATE.runMods && STATE.runMods.chassisId; return WPN_MOUNT[c] || WPN_MOUNT._; }
 function playerBays() {
   const tx = STATE.tx;
-  const hideRoof = !!(STATE.car && STATE.car.roofBroken && (!tx || tx.prog <= 0));
+  const hideRoof = !!(STATE.car && STATE.car.roofBroken);
   if (!tx || tx.prog <= 0) return hideRoof ? { F: { p: 0, a: 1 }, T: { p: 0, a: 1 }, R: { p: 0, a: 1 }, laser: false, sp: 0, ign: 0, hideRoofPlate: true } : BAYS_CLOSED;
   const L = STATE.loadout, pr = tx.prog, gh = CONFIG.PREVIEW_ALL_BAYS;
   const bay = function (on) { return on ? { p: pr, a: 1 } : gh ? { p: pr, a: 0.55 } : { p: 0, a: 1 }; };
-  return { F: bay(!!L.frontWeapon), T: bay(!!L.topWeapon), R: bay(!!L.gadget), laser: !!(L.topWeapon && L.topWeapon.id === 'laser'), sp: tx.spin, ign: tx.ign, fid: (L.frontWeapon && L.frontWeapon.id) || 'saw', sw: (STATE.arena && STATE.arena.swingAnim) || 0, hideRoofPlate: false, cid: STATE.runMods && STATE.runMods.chassisId };
+  return { F: bay(!!L.frontWeapon), T: bay(!!L.topWeapon), R: bay(!!L.gadget), laser: !!(L.topWeapon && L.topWeapon.id === 'laser'), sp: tx.spin, ign: tx.ign, fid: (L.frontWeapon && L.frontWeapon.id) || 'saw', sw: (STATE.arena && STATE.arena.swingAnim) || 0, hideRoofPlate: hideRoof, cid: STATE.runMods && STATE.runMods.chassisId };
 }
 function enemyBays(tx) {
   const ep = Math.max(0, Math.min(1, (tx.prog - 0.1) / 0.9)); if (ep <= 0) return BAYS_CLOSED;
@@ -4223,14 +4494,14 @@ function stageCamera() {
 const TransformStub = {
   begin: function (g, idx) {
     const car = STATE.car, E = CONFIG.ENEMY[g.boss ? 'boss' : 'mini'], spot = g.x + E.spot;
-    resetActiveBoosts(); STATE.mode = 'transform'; STATE.stub = null; INPUT.clear();
+    pauseActiveBoosts(); STATE.mode = 'transform'; STATE.stub = null; INPUT.clear();
     car.a = wrapPi(car.a); car.pa = car.a; car.rot = 0; car.airT = 0;
     STATE.tx = { g: g, idx: idx, dir: 'deploy', phase: 'brake', t: 0, pt: 0, prog: 0, pp: 0, epp: 0, stage: 0, phys: true, calmT: 0, spin: 0, espin: 0, ign: 0, eign: 0,
       enemy: { boss: g.boss, s: E.s, spot: spot, x: spot + TXC.ROLL, prevX: spot + TXC.ROLL, spin: 0, mv: 0, a: 1 } };
   },
   beginRetract: function () {
     const tx = STATE.tx; if (!tx) return;
-    resetActiveBoosts(); STATE.mode = 'transform'; STATE.stub = null; tx.dir = 'retract'; tx.phase = 'fold'; tx.pt = 0; tx.prog = 1;
+    pauseActiveBoosts(); STATE.mode = 'transform'; STATE.stub = null; tx.dir = 'retract'; tx.phase = 'fold'; tx.pt = 0; tx.prog = 1;
   },
   brake: function (dt) {                                           // physics keeps the car on the ground while it is damped to a stop
     const car = STATE.car, tx = STATE.tx, P = CONFIG.CAR;
@@ -4297,11 +4568,16 @@ const TransformStub = {
     STATE.tx = null; STATE.stub = null; STATE.mode = 'driving';
     car.vx = 0; car.vy = 0; car.w = 0; car.px = car.x; car.py = car.y; car.pa = car.a; car.grace = 0.6; car.groundT = 0; car.airT = 0; car.rot = 0; resetCarDrivetrain(car);
     INPUT.clear(); hideOverlay();
+    resumeActiveBoosts();
   }
 };
 function checkGates() {
   const car = STATE.car, i = STATE.nextGateIndex, g = STATE.gates[i];
   if (!g || STATE.clearedGates.has(g.meter)) return;
+  if (!g.warnAt && car.x < g.x && g.x - car.x <= 100 * PPM) {   // one pre-gate warning per gate (gates are rebuilt on restart)
+    g.warnAt = STATE.clock || 0.001;
+    try { AudioFx.play('gateWarn'); } catch (e) { /* ignore */ }
+  }
   if (car.x >= g.x) { STATE.clearedGates.add(g.meter); STATE.nextGateIndex = i + 1; g.hit = true; TransformStub.begin(g, i); }
 }
 
@@ -4319,6 +4595,17 @@ const AR = {
 };
 function arMult(w) { const r = w && CONFIG.RARITY[w.rarity]; return (r ? r.mult : 1) * (1 + 0.15 * ((w && w.level || 1) - 1)); }
 function arSpoolOf(ps) { const f = (ps && ps.fast_spool) || 0; return f >= 1.5 ? 0.79 : f >= 1 ? 0.86 : 1; }   // fast_spool cooldown multiplier
+// Batch 2B (#23): free common booster when the gadget slot is empty (there is no unequip, so empty = never equipped)
+function ensureStarterGadget() {
+  try {
+    LOOT._ensure(); const inv = STATE.inventory, L = STATE.loadout; if (!L || L.gadget) return;
+    const score = function (x) { return LOOT.getMult(x.rarity) * (1 + 0.15 * ((x.level || 1) - 1)); };
+    let e = null;
+    for (const k in inv) { const x = inv[k], it = x && LOOT.ITEMS[x.id]; if (it && it.slot === 'gadget' && (!e || score(x) > score(e))) e = x; }
+    if (!e) e = inv.booster_common = { key: 'booster_common', id: 'booster', slot: 'gadget', name: LOOT.ITEMS.booster.name, rarity: 'common', mult: LOOT.getMult('common'), passive: null, copies: 1, level: 1 };
+    L.gadget = { id: e.id, level: e.level || 1, rarity: e.rarity, key: e.key || (e.id + '_' + e.rarity), passive: e.passive || null };
+  } catch (err) { /* LOOT optional */ }
+}
 function arStats() {
   const L = STATE.loadout, S = STATE.carStats, t = L.topWeapon, g = L.gadget, M = computeRunMods(), ch = M.ch, ps = M.passives;
   const f = L.frontWeapon || (USE_PREVIEW_FALLBACKS && CONFIG.PREVIEW_ALL_BAYS ? { id: 'saw', level: 1, rarity: 'common' } : null);
@@ -4373,6 +4660,7 @@ function arFront(ar, dt, gap) {                                    // front weap
 }
 function arHit(ar, w, amt, kind, type, pen) {                      // kind: n normal | c crit (ram/gadget) | w wall ; type: hit-type for tracking ; pen: extra armor ignore
   if (w === 'e' && kind !== 'w') amt = arApplyArmor(ar, amt, pen);
+  if (w === 'p' && ar.guard > 0 && kind !== 'w' && amt > 0) { amt *= BRACE.CUT; arStagger(ar); }
   if (w === 'p') ar.hp -= amt; else { ar.ehp -= amt; if (amt > 0) ar.dmgDealt = (ar.dmgDealt || 0) + amt; }
   if (amt > 0) arTrack(ar, type || 'ram', w);
   const r = arRig(ar, w), big = kind === 'c';
@@ -4407,7 +4695,7 @@ function arAim(ar, b) {
   const tx = p ? e.x : car.x, ty = p ? ep.y - 6 : car.y - 10, ex = p ? ar.R0 : ar.L0, k = (ex - b.x0) / (tx - b.x0 || 1);
   b.x1 = ex; b.y1 = b.y0 + (ty - b.y0) * k;
 }
-function arClear(ar) { ar.proj.length = 0; ar.beams.length = 0; ar.boost = 0; ar.lift = null; ar.liftH = 0; ar.tilt = 0; ar.shake = 0; ar.fCd = 0; ar.swingAnim = 0; ar.bleed = null; }
+function arClear(ar) { ar.proj.length = 0; ar.beams.length = 0; ar.boost = 0; ar.lift = null; ar.liftH = 0; ar.tilt = 0; ar.shake = 0; ar.fCd = 0; ar.swingAnim = 0; ar.bleed = null; ar.warn = null; ar.guard = 0; }
 function arFx(ar, dt) {                                            // particles, numbers, rings, flashes, shake, hit-number accumulators
   const fp = ar.fp, rg = ar.rings, nm = ar.nm;
   for (let i = fp.length - 1; i >= 0; i--) {
@@ -4470,12 +4758,40 @@ function arGravScale() {                                           // normalized
   const g = d && typeof d.gravityScale === 'number' && isFinite(d.gravityScale) ? d.gravityScale : base;
   return Math.max(0.4, Math.min(1.0, base > 0 ? g / base : 1.0));
 }
+// === Batch 2B (#21): timed brace / parry ===
+const BRACE = { WIN: 0.38, GUARD: 0.6, CUT: 0.35, MISS: 0.4 };
+function arThreat(ar) {                                             // soonest incoming hit: { t: seconds to impact, ram } or null
+  const car = STATE.car, e = ar.en, A = ar.ai; let best = null;
+  const add = function (t, ram) { if (t <= BRACE.WIN && (!best || t < best.t)) best = { t: Math.max(0, t), ram: ram }; };
+  if ((A.s === 'charge' || A.s === 'lunge') && ar.stun <= 0 && ar.pv - ar.ev > 20) add(((e.x - ar.eh) - (car.x + AR.PH)) / (ar.pv - ar.ev), true);
+  ar.proj.forEach(function (p) { const d = p.x - (car.x + AR.PH); if (p.own === 'e' && p.vx < 0 && d > -2 * AR.PH) add(d / -p.vx, false); });
+  ar.beams.forEach(function (b) { if (b.own === 'e' && !b.fired) add(b.ch - b.t, false); });
+  return best;
+}
+function arStagger(ar) {                                            // brief enemy stagger, once per brace
+  if (ar.staggered) return; ar.staggered = true;
+  ar.stun = Math.max(ar.stun, ar.boss ? 0.35 : 0.6); ar.stag = Math.max(ar.stag, 0.3); ar.ev += 130 * ar.kres; ar.ai.fired = false;
+  ar.shake = Math.min(5, ar.shake + 3); ar.hitStop = 0.042; ar.hitStopCd = 0.14;
+  FEEL.kick(8, 0.26); AudioFx.brace(true); AudioFx.buzz([20, 20, 35]);
+  arSpark(ar, STATE.car.x + AR.PH, STATE.car.y - 14, 14, '#7df9ff', 240);
+  ar.rings.push({ x: STATE.car.x + AR.PH, y: STATE.car.y - 12, t: 0, d: 0.3, r: 80, c: [125, 249, 255], f: false });
+}
+function arBrace(ar, brk, dt) {
+  ar.guard = Math.max(0, (ar.guard || 0) - dt); ar.brcCd = Math.max(0, (ar.brcCd || 0) - dt);
+  const th = ar.warn = arThreat(ar), pressed = brk && ar.brkPrev === false;   // fresh press only: holding brake never braces
+  ar.brkPrev = !!INPUT.brake;
+  if (!pressed || ar.guard > 0 || ar.brcCd > 0) return;
+  if (!th) { ar.brcCd = BRACE.MISS; return; }                       // mistimed press: short lockout against mashing
+  ar.guard = BRACE.GUARD; ar.staggered = false;
+  arNum(ar, STATE.car.x, STATE.car.y - 74, th.ram ? 'SIKI DURUŞ!' : 'SAVUNMA!', '#7df9ff', true);
+  AudioFx.brace(false); FEEL.kick(4, 0.16);
+}
 const ARENA = {
   PREVIEW_GADGET: 'booster', PREVIEW_TOP: 'rocket',                // only used when USE_PREVIEW_FALLBACKS is true
   enter: function (g) {
-    const tx = STATE.tx, e = tx.enemy, idx = tx.idx, car = STATE.car, b = g.boss, st = arStats(), mm = arMapMul(b), gs = arGravScale();
+    const tx = STATE.tx, e = tx.enemy, idx = tx.idx, car = STATE.car, b = g.boss, st = (ensureStarterGadget(), arStats()), mm = arMapMul(b), gs = arGravScale();
     const ehp = AR.EHP * Math.pow(AR.EHP_G, idx) * (b ? AR.EHP_BOSS : 1) * mm.hp, gd = st.gid ? AR.GAD[st.gid] : null, edps = AR.EDPS * Math.pow(AR.EDPS_G, idx) * (b ? AR.EDPS_BOSS : 1) * mm.dmg;
-    resetActiveBoosts(); STATE.mode = 'arena'; STATE.stub = null;
+    pauseActiveBoosts(); STATE.mode = 'arena'; STATE.stub = null;
     STATE.arena = {
       g: g, idx: idx, boss: b, en: e, t: 0, st: st, hp: st.hp, maxHp: st.hp, ehp: ehp, eMax: ehp, edps: edps, shot: edps * 0.8 + 4, pspd: 330 + 25 * idx + (b ? 90 : 0),
       etop: (AR.ETOP + AR.ETOP_G * idx + (b ? AR.ETOP_BOSS : 0)) * mm.spd, cdMul: mm.cd, gravScale: gs, em: 1 + 0.12 * idx + (b ? 2.2 : 0), eh: (b ? 62 : 55) * e.s, kres: b ? 0.5 : 1, pv: 0, ev: 0, off: car.y - terrainY(car.x),
@@ -4488,18 +4804,14 @@ const ARENA = {
     if (!window.__arenaGadgetBound) {                               // one-time input binding (canvas button + keyboard); ignored when no gadget equipped
       window.__arenaGadgetBound = true;
       window.addEventListener('pointerdown', function (ev) {
-        const ar = STATE.arena; if (STATE.mode !== 'arena' || !ar || !ar.gad || !ar.gad.id || ar.hold) return;
+        const ar = STATE.arena; if (STATE.mode !== 'arena' || STATE.paused || !ar || !ar.gad || !ar.gad.id || ar.hold) return;
         const bb = cv.getBoundingClientRect(), k = V.W / (bb.width || V.W), B = arBtn(), x = (ev.clientX - bb.left) * k, y = (ev.clientY - bb.top) * k;
         if (Math.hypot(x - B.x, y - B.y) < B.r * 1.3) { ev.preventDefault(); ARENA.gadget(); }
-      });
-      window.addEventListener('keydown', function (ev) {
-        const ar = STATE.arena;
-        if (STATE.mode === 'arena' && ar && ar.gad && ar.gad.id && !ar.hold && (ev.code === 'Space' || ev.code === 'KeyW' || ev.code === 'ArrowUp')) { ev.preventDefault(); ARENA.gadget(); }
       });
     }
   },
   gadget: function () {
-    const ar = STATE.arena; if (STATE.mode !== 'arena' || !ar || !ar.gad || !ar.gad.id || ar.end || ar.hold || ar.gad.cd > 0) return;
+    const ar = STATE.arena; if (STATE.mode !== 'arena' || STATE.paused || !ar || !ar.gad || !ar.gad.id || ar.end || ar.hold || ar.gad.cd > 0) return;
     const ps = ar.st.passives || {}, hr = ps.heavy_ram || 0, fb = ps.flip_boost || 0, hrM = hr >= 1.5 ? 1.40 : hr > 0 ? 1.25 : 1, fbM = fb >= 1.5 ? 1.40 : fb > 0 ? 1.25 : 1;
     const car = STATE.car, e = ar.en, id = ar.gad.id, m = ar.st.gm, res = ar.kres, PH = AR.PH, gap = (e.x - ar.eh) - (car.x + PH), c = AR.GAD[id].c;
     if (id === 'lifter' && gap > 170) { arNum(ar, car.x, car.y - 70, 'ÇOK UZAK', '#cfe0f5', false); return; }
@@ -4536,6 +4848,7 @@ const ARENA = {
     ar.wall = Math.min(Math.max(0, ar.t - AR.WALL_T) * AR.WALL_SPD, (ar.R0 - ar.L0) / 2 - 40);
     const Lw = ar.L0 + ar.wall + AR.WALL_W, Rw = ar.R0 - ar.wall - AR.WALL_W;
     if (live) arAI(ar, e, dt, (e.x - ar.eh) - (car.x + PH), Rw); else ar.ev *= Math.exp(-2 * dt);
+    if (live) arBrace(ar, brk, dt);
     car.x += ar.pv * dt; e.x += ar.ev * dt;
     const clamp = function () {
       if (car.x - PH < Lw) { car.x = Lw + PH; if (ar.pv < 0) ar.pv = 0; }
@@ -4549,10 +4862,10 @@ const ARENA = {
       const m2 = ar.em / ch.mass, ov = -gap, rv = ar.pv - ar.ev, pP = Math.max(0, ar.pv), eP = Math.max(0, -ar.ev);
       car.x -= ov * m2 / (1 + m2); e.x += ov / (1 + m2);
       if (rv > 0) {
-        const j = (1 + AR.REST) * rv / (1 + 1 / m2); ar.pv -= j * rb; ar.ev += j / m2;
+        const grd = ar.guard > 0 ? 0.3 : 1, j = (1 + AR.REST) * rv / (1 + 1 / m2); ar.pv -= j * rb * grd; ar.ev += j / m2;
         if (rv > 20) {
-          ar.pv -= AR.KB * (1 + eP / 200) * rb / ch.mass; ar.ev += AR.KB * (1 + pP / 200) / m2; ar.stag = ar.boss ? 0.2 : 0.35;
-          const A = ar.ai; if (A.s === 'charge' || A.s === 'lunge') { A.s = ar.boss ? 'recover' : 'retreat'; A.t = 0; }
+          ar.pv -= AR.KB * (1 + eP / 200) * rb * grd / ch.mass; ar.ev += AR.KB * (1 + pP / 200) / m2; ar.stag = ar.boss ? 0.2 : 0.35;
+          const A = ar.ai; if (A.s === 'charge' || A.s === 'lunge') { if (ar.guard > 0) arStagger(ar); A.s = ar.boss ? 'recover' : 'retreat'; A.t = 0; }
           if (live && ar.ramCd <= 0 && (pP > 90 || eP > 90)) {
             ar.ramCd = 0.3;
             if (pP > 90) {
@@ -4604,7 +4917,9 @@ const ARENA = {
       }
       if (ar.ehp <= 0) {                                            // WIN has priority over a simultaneous KO
         ar.ehp = 0; ar.end = { won: true, t: 0 }; ar.phase = 'ending'; ar.flash = 0.34; arClear(ar); LootStub.reward(ar.g, ar.idx);
-        try { if (window.MISSIONS && MISSIONS.report) { if (ar.dmgDealt > 0) MISSIONS.report('damage', Math.round(ar.dmgDealt), false); MISSIONS.report(ar.boss ? 'boss' : 'miniboss', 1, false); if (ar.boss) MISSIONS.report('distance', ar.g.meter, true); } } catch (e) { /* ignore */ }
+        FIN.start(ar, e.x, ep.y - 10);
+        try { if (window.MISSIONS && MISSIONS.report) { if (ar.dmgDealt > 0) MISSIONS.report('damage', Math.round(ar.dmgDealt), false); MISSIONS.report(ar.boss ? 'boss' : 'miniboss', 1, false); } } catch (e) { /* ignore */ }
+        if (ar.boss) { runDistActive = false; reportRunDistance(ar.g.meter); }
         try { if (typeof SAVE !== 'undefined' && SAVE.save) SAVE.save(true); } catch (e) { /* ignore */ }
         toast('+' + CONFIG.REWARD.checkpoint[ar.idx] + ' ALTIN', '#ffd23f'); arSpark(ar, e.x, ep.y - 10, 24, '#ff9a3c', 260); arBoom(ar, e.x, ep.y - 10, 'p', 0, 90);
       } else if (ar.hp <= 0) { ar.hp = 0; ar.end = { won: false, t: 0 }; ar.phase = 'ending'; arClear(ar); arSpark(ar, car.x, car.y - 10, 24, '#ff9a3c', 260); arBoom(ar, car.x, car.y - 10, 'e', 0, 90); }
@@ -4614,31 +4929,37 @@ const ARENA = {
   },
   finish: function (won) {
     const ar = STATE.arena; if (!ar) return;
-    arClear(ar);
+    FIN.reset(); arClear(ar);
     if (!won) { arResetHit(ar); STATE.arena = null; gameOver('DEFEATED'); return; }
     if (ar.boss) {                                                  // final boss: unlock next map (A2), save, celebrate briefly, then open Garage
       if (typeof GARAGE !== 'undefined' && GARAGE.unlockNextMap) GARAGE.unlockNextMap(STATE.selectedMap);
       ar.hold = true; ar.cleared = true; ar.phase = 'cleared'; ar.flash = 0.42;
       STATE.stub = { g: ar.g, idx: ar.idx, t: 1, dur: 1, final: true, hold: true, done: true, tier: 'BOSS', title: 'HARİTA TEMİZLENDİ', sub: 'BOSS ' + ar.g.meter + ' m  \u00B7  +' + CONFIG.REWARD.checkpoint[ar.idx] + ' altın', chests: ['blue', 'red'] };
       const d = Math.max(ar.g.meter, Math.floor((STATE.car ? STATE.car.x : 0) / PPM));
-      const rs = STATE.runStats || { gold: 0, chests: [] };
+      const rs = STATE.runStats || { gold: 0, gems: 0, chests: [] };
       const chEarned = Array.isArray(rs.chests) && rs.chests.length ? rs.chests.slice() : ['blue', 'red'];
-      STATE.lastRunSummary = { type: 'victory', reason: 'HARİTA TEMİZLENDİ', meters: d, goldEarned: Math.max(0, Math.floor(rs.gold || 0)), chestsEarned: chEarned };
+      STATE.lastRunSummary = { type: 'victory', reason: 'HARİTA TEMİZLENDİ', meters: d, goldEarned: Math.max(0, Math.floor(rs.gold || 0)), gemsEarned: Math.max(0, Math.floor(rs.gems || 0)), chestsEarned: chEarned };
       if (typeof hideOverlay === 'function') hideOverlay();
       try { if (typeof AudioFx !== 'undefined' && AudioFx.engine) AudioFx.engine(); } catch (e) { /* ignore */ }
       try { if (typeof SAVE !== 'undefined' && SAVE.save) SAVE.save(true); } catch (e) { /* ignore */ }
-      schedulePostRunBeat('victory', 2200, 'HARİTA TEMİZLENDİ', '', 'GARAJ İÇİN DOKUN');
+      schedulePostRunBeat('victory', 2200, 'HARİTA TEMİZLENDİ', d + ' m  ·  +' + Math.max(0, Math.floor(rs.gold || 0)) + '🪙' + (rs.gems > 0 ? '  ·  +' + Math.floor(rs.gems) + '💎' : ''), 'GARAJ İÇİN DOKUN');
     } else { arResetHit(ar); STATE.tx.enemy.spot = STATE.tx.enemy.x; STATE.arena = null; TransformStub.beginRetract(); }   // retract resumes driving
   },
   draw: function () {
     const ar = STATE.arena; if (STATE.mode !== 'arena' || !ar) return;
     const W = V.W, H = V.H, d = V.dpr, cam = STATE.cam, z = cam.z, u = Math.max(0.8, Math.min(1.3, H / 430)), t = STATE.clock, bt = ar.boss ? bossTheme() : null, col = bt ? bt.hex : '#ffb020';
-    const car = STATE.car, e = ar.en, ep = enemyPose(e), sh = ar.shake > 0.15 ? ar.shake : 0, ox = (Math.random() * 2 - 1) * sh, oy = (Math.random() * 2 - 1) * sh;
+    const car = STATE.car, e = ar.en, ep = enemyPose(e), ox = SHK.x, oy = SHK.y;                  // shake = world-camera offset (set once per frame in render); no canvas re-blit, HUD stays steady
     ctx.save();
-    if (sh) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(cv, Math.round(ox * d), Math.round(oy * d)); }   // screen shake: re-blit the frame, offset <= 5px
     const SX = function (x) { return W * V.ax + (x - cam.x) * z + ox; }, SY = function (y) { return H * V.ay + (y - cam.y) * z + oy; };
     ctx.setTransform(d * z, 0, 0, d * z, d * (W * V.ax - cam.x * z + ox), d * (H * V.ay - cam.y * z + oy));   // ---- world pass
     const A = ar.ai, pul = 0.5 + 0.5 * Math.sin(t * 16);
+    if (ar.warn && !ar.end && !(ar.guard > 0)) {                    // 2B: closing ring = press brake now
+      const k = ar.warn.t / BRACE.WIN, y = car.y - 12;
+      ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(255,255,255,0.7)'; ctx.beginPath(); ctx.arc(car.x, y, 40, 0, 6.2832); ctx.stroke();
+      ctx.lineWidth = 5; ctx.strokeStyle = '#ffe14d'; ctx.beginPath(); ctx.arc(car.x, y, 40 + 46 * k, 0, 6.2832); ctx.stroke();
+      txt('FREN!', car.x, y - 66, 20, '#ffe14d', 'center', '900');
+    }
+    if (ar.guard > 0) { ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(125,249,255,' + Math.min(1, ar.guard * 3) + ')'; ctx.beginPath(); ctx.arc(car.x + 6, car.y - 12, 52, -1.1, 1.1); ctx.stroke(); }
     if (A.tele) {                                                   // telegraph: red charge lane + chevrons toward the player
       const xa = car.x + AR.PH, xb = e.x - ar.eh; if (xb > xa) {
         ctx.beginPath(); ctx.moveTo(xa, terrainY(xa) - 5); for (let x = xa; x < xb; x += 16) ctx.lineTo(x, terrainY(x) - 5); ctx.lineTo(xb, terrainY(xb) - 5);
@@ -4696,13 +5017,17 @@ const ARENA = {
       ctx.globalAlpha = Math.min(1, (1 - k) * 2); ctx.font = '900 ' + s + 'px system-ui,-apple-system,Segoe UI,Roboto,sans-serif'; ctx.textAlign = 'center';
       ctx.lineWidth = 3.5; ctx.strokeStyle = 'rgba(0,0,0,.7)'; ctx.strokeText(n.v, x, y); ctx.fillStyle = n.c; ctx.fillText(n.v, x, y); ctx.globalAlpha = 1;
     });
-    const uHud = Math.max(0.8, Math.min(1.35, H / 430)), ub = u * 0.62, bw = Math.min(140, W * 0.19), bh = 8 * ub / 0.62 * 0.62 + 2, by = Math.ceil(96 * uHud + 8 + 16 * u); // compact HP bars clear scaled HUD fuel panel
+    const FS = 'system-ui,-apple-system,Segoe UI,Roboto,sans-serif', top0 = Math.max(8, V.safe.t), lx = Math.max(10, V.safe.l);   // CSS px; same safe insets as the currency pills
+    const rx = (_pillL > 0 && _pillL < W) ? _pillL - 8 : W - Math.max(10, V.safe.r) - 100, gapB = 10, bw = Math.max(92, Math.min(210, (Math.max(190, rx - lx) - gapB) / 2)), bh = 11, phB = 40;   // bars end left of the pills, never under pause / boost / restart
     const bar = function (x, name, fr, c, right, hp) {
-      const y0 = by - 16 * u, ty = y0 + 12 * ub, byy = y0 + 17 * ub;
-      rr(x - 3, y0, bw + 6, 17 * ub + bh + 4 * ub, 6); ctx.fillStyle = 'rgba(8,14,26,.62)'; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.16)'; ctx.lineWidth = 1; ctx.stroke();
-      txt(name, right ? x + bw : x, ty, 11 * ub, '#cfe0f5', right ? 'right' : 'left', '800'); txt(Math.ceil(Math.max(0, hp)), right ? x : x + bw, ty, 11 * ub, '#fff', right ? 'left' : 'right', '700');
-      rr(x, byy, bw, bh, 4); ctx.fillStyle = 'rgba(255,255,255,.14)'; ctx.fill();
-      fr = Math.max(0, Math.min(1, fr)); if (fr > 0.005) { const w = Math.max(6, bw * fr); rr(right ? x + bw - w : x, byy, w, bh, 4); ctx.fillStyle = c; ctx.fill(); }
+      rr(x - 3, top0, bw + 6, phB, 8); ctx.fillStyle = 'rgba(8,14,26,.7)'; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.2)'; ctx.lineWidth = 1; ctx.stroke();
+      const nm = String(name), hs = String(Math.ceil(Math.max(0, hp)));
+      ctx.font = '800 12px ' + FS; const wN = ctx.measureText(nm).width; ctx.font = '700 12px ' + FS; const wH = ctx.measureText(hs).width;
+      const fz = (wN + wH + 10 > bw) ? Math.max(10, 12 * (bw - 10) / (wN + wH)) : 12;   // never below 10 px
+      const ty = top0 + 6 + fz, byy = top0 + phB - 6 - bh;
+      txt(nm, right ? x + bw : x, ty, fz, '#e2ecfa', right ? 'right' : 'left', '800'); txt(hs, right ? x : x + bw, ty, fz, '#fff', right ? 'left' : 'right', '700');
+      rr(x, byy, bw, bh, 5); ctx.fillStyle = 'rgba(255,255,255,.16)'; ctx.fill();
+      fr = Math.max(0, Math.min(1, fr)); if (fr > 0.005) { const w = Math.max(7, bw * fr); rr(right ? x + bw - w : x, byy, w, bh, 5); ctx.fillStyle = c; ctx.fill(); }
     };
     const pf = ar.hp / ar.maxHp;
     if (pf < 0.30 && !ar.hold && !(ar.end && ar.end.won)) {
@@ -4713,13 +5038,13 @@ const ARENA = {
       lg.addColorStop(1, 'rgba(220,38,38,' + la.toFixed(3) + ')');
       ctx.fillStyle = lg; ctx.fillRect(0, 0, W, H);
     }
-    bar(10, 'SEN', pf, pf > 0.5 ? '#34d399' : pf > 0.25 ? '#facc15' : '#ef4444', false, ar.hp);
-    bar(W - 10 - bw, bt ? bt.name : 'MINI-BOSS', ar.ehp / ar.eMax, col, true, ar.ehp);
-    const cl = ar.t >= AR.WALL_T, pw = 118 * u, pc = cl && Math.sin(t * 9) > 0;   // wall timer
-    rr(W / 2 - pw / 2, by - 16 * u, pw, 38 * u, 8); ctx.fillStyle = 'rgba(8,14,26,.62)'; ctx.fill(); ctx.strokeStyle = cl && pc ? '#ff4d4d' : 'rgba(255,255,255,.16)'; ctx.stroke();
-    txt(cl ? 'DUVAR KAPANIYOR' : 'DUVARLAR ' + Math.ceil(AR.WALL_T - ar.t) + ' sn', W / 2, by - 1 * u, 11 * u, cl ? '#ff7a7a' : '#cfe0f5', 'center', '800');
-    ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(W / 2 - pw / 2 + 10, by + 8 * u, pw - 20, 4 * u);
-    ctx.fillStyle = cl ? '#ef4444' : col; ctx.fillRect(W / 2 - pw / 2 + 10, by + 8 * u, (pw - 20) * (cl ? 1 - ar.wall / ((ar.R0 - ar.L0) / 2 - 40) : ar.t / AR.WALL_T), 4 * u);
+    bar(lx, 'SEN', pf, pf > 0.5 ? '#34d399' : pf > 0.25 ? '#facc15' : '#ef4444', false, ar.hp);
+    bar(lx + bw + gapB, bt ? bt.name : 'MINI-BOSS', ar.ehp / ar.eMax, col, true, ar.ehp);
+    const cl = ar.t >= AR.WALL_T, pw = Math.max(124, Math.min(170, bw)), wy = top0 + phB + 5, wx = lx + bw + gapB / 2, pc = cl && Math.sin(t * 9) > 0;   // wall timer: centred under the two bars
+    rr(wx - pw / 2, wy, pw, 28, 8); ctx.fillStyle = 'rgba(8,14,26,.7)'; ctx.fill(); ctx.strokeStyle = cl && pc ? '#ff4d4d' : 'rgba(255,255,255,.2)'; ctx.lineWidth = 1; ctx.stroke();
+    txt(cl ? 'DUVAR KAPANIYOR' : 'DUVARLAR ' + Math.ceil(AR.WALL_T - ar.t) + ' sn', wx, wy + 14, 12, cl ? '#ff7a7a' : '#e2ecfa', 'center', '800');
+    ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(wx - pw / 2 + 10, wy + 19, pw - 20, 4);
+    ctx.fillStyle = cl ? '#ef4444' : col; ctx.fillRect(wx - pw / 2 + 10, wy + 19, (pw - 20) * Math.max(0, Math.min(1, cl ? 1 - ar.wall / ((ar.R0 - ar.L0) / 2 - 40) : ar.t / AR.WALL_T)), 4);
     const gd = ar.gad;
     if (gd.id && !ar.hold) {                                        // gadget button: only drawn when a gadget is truly equipped
       const B = arBtn(), GD = AR.GAD[gd.id], ready = gd.cd <= 0 && !ar.end, fr = 1 - Math.max(0, gd.cd) / gd.max, bc = GD.c;
@@ -4733,7 +5058,7 @@ const ARENA = {
       else if (gd.id === 'repulse') { for (let i = 1; i <= 3; i++) { ctx.beginPath(); ctx.arc(-12, 0, 6 + i * 7, -0.85, 0.85); ctx.stroke(); } ctx.beginPath(); ctx.arc(-12, 0, 3.5, 0, 6.2832); ctx.fill(); }
       else { ctx.beginPath(); ctx.moveTo(0, -14); ctx.lineTo(12, 0); ctx.lineTo(4.5, 0); ctx.lineTo(4.5, 13); ctx.lineTo(-4.5, 13); ctx.lineTo(-4.5, 0); ctx.lineTo(-12, 0); ctx.closePath(); ctx.fill(); }
       ctx.restore();
-      txt(GD.n, B.x, B.y + B.r * 0.66, 8.5 * u, ready ? '#fff' : '#9fb0c6', 'center', '800');
+      txt(GD.n, B.x, B.y + B.r * 0.66, Math.max(8.5 * u, 9), ready ? '#fff' : '#9fb0c6', 'center', '800');
       if (gd.cd > 0) txt(Math.ceil(gd.cd), B.x, B.y - B.r * 0.02, 17 * u, '#fff', 'center', '900');
       ctx.restore();
     }
@@ -4756,7 +5081,7 @@ const ARENA = {
 };
 function arBtn() {                                                  // canvas gadget button: above the GAS pedal, clear of BRAKE/GAS
   const W = V.W, H = V.H, gw = Math.max(120, Math.min(210, W * 0.24)), gh = Math.max(84, Math.min(138, H * 0.27)), r = Math.max(28, Math.min(38, H * 0.085));
-  return { x: W - 14 - gw / 2, y: H - 14 - gh - 14 - r, r: r };
+  return { x: W - Math.max(14, V.safe.r) - gw / 2, y: H - Math.max(14, V.safe.b) - gh - 14 - r, r: r };
 }
 const ArenaStub = ARENA;                                            // alias: TRANSFORM_STUB / LOOP still call ArenaStub.enter/update
 if (!window.__arenaResetWrapped && typeof resetRun === 'function') { // one-time: leaving MAP CLEAR (Restart) discards STATE.arena + hit-tracking so no stale cleared flag survives
@@ -4803,7 +5128,7 @@ const LOOT = {
     lifter:     { id: 'lifter',     slot: 'gadget',  name: 'Kaldıraç',     desc: 'Rakibi havaya fırlatır',       baseStat: 'Hasar 22+10, kaldırma, 6,5sn bekleme' }
   },
 
-  VEHICLE_IDS: ['engine', 'tires', 'suspension', 'fuel'],
+  VEHICLE_IDS: ['engine', 'tires', 'suspension', 'fuel', 'turbo'],
   COMBAT_IDS: ['starter', 'tank', 'wedge', 'crawler', 'saw', 'drill', 'blade', 'rocket', 'laser', 'booster', 'repulse', 'lifter'],
 
   // Passives: only roll on epic / legendary; each lists the item ids it can attach to.
@@ -5336,7 +5661,7 @@ const GARAGE = {
     STATE.tx = null; STATE.stub = null;
     this.isOpen = true; this.prevPaused = STATE.paused; this.prevMode = STATE.mode; this.openedFromMenu = (STATE.mode === 'menu');
     resetActiveBoosts();
-    STATE.mode = 'garage'; STATE.paused = true;
+    STATE.mode = 'garage'; STATE.paused = true; DCAM.reset();
     resetCarDrivetrain(STATE.car);
     if (typeof INPUT !== 'undefined' && INPUT.clear) INPUT.clear();
     if (typeof hideOverlay === 'function') hideOverlay();
@@ -5350,6 +5675,8 @@ const GARAGE = {
         '<span class="gg" id="gar-gold"></span>' +
         '<span class="gdiam" id="gar-gems"></span>' +
         '<button type="button" class="gch" id="gar-ch" data-act="chests"></button>' +
+        '<button type="button" class="mute-t" tabindex="-1" aria-label="Sesi aç/kapat"></button>' +
+        '<button type="button" class="mus-t" tabindex="-1" aria-label="Müzik"></button>' +
         '<button type="button" class="gd" data-act="drive">YARIŞ \u25b6</button>' +
       '</header>' +
       this.renderSummary() +
@@ -5853,7 +6180,8 @@ const AudioFx = {
       this.eo.connect(this.eoG); this.eoG.connect(this.eSum);
       this.eo2.connect(this.eo2G); this.eo2G.connect(this.eSum);
       this.eRumble.connect(this.eRumbleF); this.eRumbleF.connect(this.eRumbleG); this.eRumbleG.connect(this.eSum);
-      this.eSum.connect(this.ef); this.ef.connect(this.ePre); this.ePre.connect(this.eShaper); this.eShaper.connect(this.eg); this.eg.connect(this.master);
+      this.eSum.connect(this.ef); this.ef.connect(this.ePre); this.ePre.connect(this.eShaper); this.eShaper.connect(this.eg);
+      this.eSp = c.createGain(); this.eg.connect(this.eSp); this.eSp.connect(this.master);   // Y5 sputter gate
       this.eSub.start(); this.eo.start(); this.eo2.start(); this.eRumble.start();
       // Turbo spool whistle layer (subtle sine shimmer through bandpass -> master)
       this.tOsc = c.createOscillator(); this.tOsc.type = 'sine'; this.tOsc.frequency.value = 1200;
@@ -5873,7 +6201,7 @@ const AudioFx = {
     if (!this.muted && !silent) this.play('tick');
   },
   isMuted: function () { return this.muted; },
-  syncBtn: function () { if (this.btn) this.btn.textContent = this.muted ? '🔇 SES KAPALI' : '🔊 SES AÇIK'; },
+  syncBtn: function () { if (document.body) document.body.classList.toggle('is-muted', this.muted); if (this.btn) this.btn.textContent = this.muted ? '🔇 SES KAPALI' : '🔊 SES AÇIK'; },
   buzz: function (ms) { if (this.muted) return; try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) { /* ignore */ } },
 
   // ---- synth primitives ----
@@ -5915,11 +6243,13 @@ const AudioFx = {
     try {
       const T = this, i = arg || 0;
       switch (name) {
+        case 'gateWarn': [0, 0.34].forEach(function (d) { T.tone(740, 0.14, 'sine', 0.09, d, 880); T.tone(1109, 0.18, 'triangle', 0.08, d + 0.15); }); break;
         case 'tick': T.tone(1400, 0.025, 'square', 0.04); break;
         case 'coin': T.tone(988, 0.07, 'square', 0.1); T.tone(1319, 0.12, 'square', 0.1, 0.06); break;
         case 'gem': T.tone(1047, 0.075, 'sine', 0.13, 0, 1568); T.tone(1568, 0.11, 'triangle', 0.12, 0.045, 2093); T.tone(2093, 0.2, 'sine', 0.11, 0.09); break;
         case 'flip': T.tone(587, 0.08, 'triangle', 0.14, 0); T.tone(880, 0.1, 'triangle', 0.15, 0.07); T.tone(1175, 0.22, 'sine', 0.16, 0.14); break;
         case 'fuel': T.tone(440, 0.2, 'sine', 0.14, 0, 880); break;
+        case 'record': [784, 988, 1319].forEach(function (f, k) { T.tone(f, 0.14, 'triangle', 0.09, k * 0.09); }); break;
         case 'lowFuel': T.tone(660, 0.09, 'sine', 0.075, 0, 520); break;
         case 'transform': T.noise(0.5, 0.16, 'bandpass', 3200, 1400); T.tone(90, 0.2, 'triangle', 0.22, 0.45, 50); T.tone(240, 0.12, 'square', 0.07, 0.45); break;
         case 'hit': T.noise(0.08, 0.16, 'bandpass', 900, 500); T.tone(160, 0.1, 'triangle', 0.16, 0, 80); break;
@@ -5995,8 +6325,24 @@ const AudioFx = {
       }
     } catch (e) { /* ignore */ }
   },
+  spNext: 0, spOn: false,
+  sputter: function () {                                            // Y5: brief engine cut-outs on a separate gain, so engine() automation is untouched
+    if (!this.ctx || !this.eSp) return;
+    const t = this.ctx.currentTime, g = this.eSp.gain;
+    if (this.muted || document.hidden || this.ctx.state !== 'running' || !lowFuelOn()) {
+      if (this.spOn) { g.cancelScheduledValues(t); g.setValueAtTime(1, t); this.spOn = false; }
+      this.spNext = 0; return;
+    }
+    if (t < this.spNext) return;
+    const fr = STATE.fuel / STATE.fuelMax, n = fr < 0.1 ? 3 : 2;
+    this.spOn = true; g.cancelScheduledValues(t); g.setValueAtTime(1, t);
+    for (let i = 0; i < n; i++) { const a = t + i * 0.13; g.setValueAtTime(1, a); g.linearRampToValueAtTime(0.08, a + 0.015); g.setValueAtTime(0.08, a + 0.07); g.linearRampToValueAtTime(1, a + 0.095); }
+    this.noise(0.06, 0.07, 'lowpass', 520, 140);                    // cough
+    this.spNext = t + 0.55 + fr * 4 + Math.random() * 0.4;
+  },
   engine: function () {
     if (!this.ctx || !this.eg) return;
+    this.sputter();
     const S = STATE, c = this.ctx, t = c.currentTime;
     const on = !this.muted && S.mode === 'driving' && !S.paused && !document.hidden && S.car && c.state === 'running' && !(window.GARAGE && GARAGE.isOpen);
     if (!on) {
@@ -6105,7 +6451,7 @@ const AudioFx = {
       const dg = S.gold - this.pg, df = S.fuel - this.pf;
       if (dg > 0 && dg <= 60) this.play('coin');
       if (df > 2 && df <= S.fuelMax) this.play('fuel');
-      if (S.fuelMax > 0 && (S.fuel / S.fuelMax) < 0.15 && S.fuel > 0) this.play('lowFuel');
+      if (lowFuelOn() && (S.fuel / S.fuelMax) < 0.15) this.play('lowFuel');
     }
     this.pg = S.gold; this.pf = S.fuel;
     this.arena(); this.engine();
@@ -6129,11 +6475,16 @@ const AudioFx = {
     this.btn = document.getElementById('ovAudioBtn');             // lives in the PAUSED overlay (#ovTools); propagation is stopped by LOOP
     if (this.btn) this.btn.addEventListener('click', function () { self.unlock(); self.setMuted(!self.muted); });
     this.syncBtn();
-    ['pointerdown', 'touchstart', 'keydown'].forEach(function (t) { window.addEventListener(t, function () { self.unlock(); }, { capture: true, passive: true }); });
+    document.addEventListener('click', function (e) {             // menu / garage / arena mute buttons (capture: modal roots stop bubbling)
+      if (e.target && e.target.closest && e.target.closest('.mus-t')) { self.unlock(); Music.toggle(); return; }
+      if (!(e.target && e.target.closest && e.target.closest('.mute-t'))) return;
+      self.unlock(); self.setMuted(!self.muted);
+    }, true);
+    const mb = document.getElementById('muteBtn');                // keep taps away from the arena gadget's window listener
+    if (mb) ['pointerdown', 'touchstart', 'touchend', 'mousedown', 'click'].forEach(function (t) { mb.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); });
+    ['pointerdown', 'touchstart'].forEach(function (t) { window.addEventListener(t, function () { self.unlock(); }, { capture: true, passive: true }); });
     document.addEventListener('pointerdown', function (e) { const t = e.target && e.target.closest ? e.target.closest('#gas,#brake') : null; if (t) self.held.ptr[e.pointerId] = t.id; }, { capture: true, passive: true });
     ['pointerup', 'pointercancel'].forEach(function (t) { document.addEventListener(t, function (e) { delete self.held.ptr[e.pointerId]; }, { capture: true, passive: true }); });
-    document.addEventListener('keydown', function (e) { self.held.keys[e.code] = true; }, { capture: true, passive: true });
-    document.addEventListener('keyup', function (e) { self.held.keys[e.code] = false; }, { capture: true, passive: true });
     window.addEventListener('blur', function () { self.held.ptr = {}; self.held.keys = {}; });
     document.addEventListener('click', function (e) {                         // soft UI tick on modal buttons
       const t = e.target && e.target.closest ? e.target.closest('#lootui button,#lootui .card,#lootui .chest,#garage button,#lootbadge,#ovTools button,#ovMenuBtn,#menu-ov button,#save-dlg button') : null;
@@ -6160,6 +6511,76 @@ window.AUDIO = {
   get shiftTimer() { return AudioFx.shiftTimer; },
   get throttleLift() { return AudioFx.throttleLift; }
 };
+// === [MODULE: MUSIC] original procedural loop (G major, 8 bars of eighth notes); routed through AudioFx.master so global mute silences it
+const Music = {
+  bus: null, step: 0, next: 0,
+  LEAD: [74,0,71,74,76,74,71,0, 67,69,71,0,74,71,69,0, 76,0,72,76,79,76,72,74, 74,0,78,0,76,74,69,0,
+         71,76,0,79,78,76,71,0, 72,0,76,72,79,0,76,72, 69,74,78,0,81,78,74,76, 79,0,74,71,67,0,0,74],
+  BASS: [43,47,50,47, 43,45,47,50, 48,52,55,52, 50,54,57,54, 40,43,47,43, 48,47,45,48, 50,52,54,50, 43,50,47,42],
+  off: function () { return !!STATE.musicMuted; },
+  sync: function () { if (document.body) document.body.classList.toggle('music-off', this.off()); },
+  toggle: function () { STATE.musicMuted = !STATE.musicMuted; this.sync(); this.tick(); try { SAVE.save(); } catch (e) { /* ignore */ } },
+  wanted: function () {
+    const c = AudioFx.ctx, m = STATE.mode;
+    if (!c || c.state !== 'running' || AudioFx.muted || this.off() || document.hidden) return false;
+    if (m === 'menu' || m === 'garage' || (window.GARAGE && GARAGE.isOpen)) return true;
+    return !STATE.paused && (m === 'driving' || m === 'transform' || m === 'arena');
+  },
+  stop: function () {
+    const b = this.bus; if (!b) return; this.bus = null;
+    try { b.gain.setTargetAtTime(0, AudioFx.ctx.currentTime, 0.02); setTimeout(function () { b.disconnect(); }, 400); } catch (e) { /* ignore */ }
+  },
+  voice: function (midi, t, dur, type, vol, cut) {
+    const c = AudioFx.ctx, o = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain(), hz = 440 * Math.pow(2, (midi - 69) / 12);
+    o.type = type; o.frequency.setValueAtTime(hz * 1.018, t); o.frequency.exponentialRampToValueAtTime(hz, t + 0.04);
+    f.type = 'lowpass'; f.frequency.setValueAtTime(cut, t); f.frequency.exponentialRampToValueAtTime(cut * 0.3, t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(f); f.connect(g); g.connect(this.bus); o.start(t); o.stop(t + dur + 0.02);
+  },
+  hit: function (t, dur, vol, type, hz) {
+    const c = AudioFx.ctx, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    s.buffer = AudioFx.nbuf; f.type = type; f.frequency.value = hz;
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(f); f.connect(g); g.connect(this.bus); s.start(t, Math.random() * 0.5); s.stop(t + dur + 0.01);
+  },
+  tick: function () {
+    try {
+      if (!this.wanted()) { this.stop(); return; }
+      const c = AudioFx.ctx, hot = STATE.mode === 'arena' || STATE.mode === 'transform', beat = 60 / (hot ? 140 : 124);
+      if (!this.bus) {
+        this.bus = c.createGain(); this.bus.gain.setValueAtTime(0.0001, c.currentTime); this.bus.gain.linearRampToValueAtTime(0.42, c.currentTime + 0.4);
+        this.bus.connect(AudioFx.master); this.next = c.currentTime + 0.06;
+      }
+      if (this.next < c.currentTime) this.next = c.currentTime + 0.05;   // never burst-play a backlog
+      while (this.next < c.currentTime + 0.25) {
+        const i = this.step, t = this.next, k = i % 8, n = this.LEAD[i];
+        if (n) this.voice(n, t, 0.24, hot ? 'square' : 'triangle', hot ? 0.07 : 0.14, hot ? 3400 : 2600);
+        if (k % 2 === 0) this.voice(this.BASS[i / 2], t, beat * 0.85, hot ? 'sawtooth' : 'triangle', hot ? 0.1 : 0.16, hot ? 900 : 700);
+        this.hit(t, 0.035, k % 2 ? 0.05 : 0.025, 'highpass', 7000);
+        if (hot) this.hit(t + beat / 4, 0.025, 0.025, 'highpass', 8000);
+        if (k === 2 || k === 6) this.hit(t, 0.1, 0.09, 'bandpass', 1800);
+        if (k === 0 || k === 4 || (hot && k % 2 === 0)) this.voice(36, t, 0.1, 'sine', 0.16, 400);
+        this.next += beat * (k % 2 ? 0.44 : 0.56);                      // light swing
+        this.step = (i + 1) % this.LEAD.length;
+      }
+    } catch (e) { /* music must never break the game */ }
+  }
+};
+setInterval(function () { Music.sync(); Music.tick(); }, 60);
+document.addEventListener('visibilitychange', function () { Music.tick(); });
+(function () {                                                    // menu audio buttons + update-notes modal
+  function init() {
+    const ov = document.getElementById('news-ov'), open = document.getElementById('newsBtn'), x = document.getElementById('news-x');
+    if (!ov || !open || !x) return;
+    const show = function (on) { ov.classList.toggle('show', on); if (on) { ov.querySelector('.nw-body').scrollTop = 0; x.focus(); } else x.blur(); };
+    const events = ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'touchmove', 'mousedown', 'mouseup', 'click', 'wheel'];
+    [ov, open, document.getElementById('musicBtn')].forEach(function (el) { events.forEach(function (t) { el.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); }); });
+    open.addEventListener('click', function () { AudioFx.unlock(); show(true); });
+    x.addEventListener('click', function () { show(false); });
+    ov.addEventListener('click', function (e) { if (e.target === ov) show(false); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
 if (document.body) AudioFx.init(); else document.addEventListener('DOMContentLoaded', function () { AudioFx.init(); });
 
 // === [MODULE: MISSIONS] ===
@@ -6293,11 +6714,6 @@ const MISSIONS = {
     const closeBtn = document.getElementById('ms-close');
     if (closeBtn) closeBtn.addEventListener('click', function () { self.close(); });
     this.root.addEventListener('click', function (e) { if (e.target === self.root) self.close(); });
-    window.addEventListener('keydown', function (e) {
-      if (!self.isOpen) return;
-      if (e.code === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); self.close(); }
-      else if (e.code === 'KeyR') { e.preventDefault(); e.stopImmediatePropagation(); }
-    }, true);
   },
   render: function () {
     if (!this.root) this.init();
@@ -6323,7 +6739,6 @@ const MISSIONS = {
   close: function () {
     this.isOpen = false;
     if (this.root) this.root.classList.remove('show');
-    if (window.MISSIONS && MISSIONS.close) MISSIONS.close();
   }
 };
 window.MISSIONS = MISSIONS;
@@ -6344,8 +6759,9 @@ const SAVE = {
   defaults: function () {
     return { gold: 0, gems: 0, boosts: { nitro: 0, spikes: 0, magnet: 0 }, inventory: {}, pendingChests: [], carStats: { engine: 1, tires: 1, suspension: 1, fuel: 1, turbo: 0 },
       loadout: { chassis: 'starter', frontWeapon: { id: 'saw', level: 1, rarity: 'common' }, topWeapon: null, gadget: null },
-      unlockedMaps: ['countryside'], selectedMap: 'countryside', bestMeters: { countryside: 0, desert: 0, moon: 0 }, unlockedVehicles: [], missions: (window.MISSIONS ? MISSIONS.defaults() : { slots: [], completed: 0 }) };
+      unlockedMaps: ['countryside'], selectedMap: 'countryside', bestMeters: { countryside: 0, desert: 0, moon: 0 }, unlockedVehicles: [], missions: (window.MISSIONS ? MISSIONS.defaults() : { slots: [], completed: 0 }), hints: {}, musicMuted: false };
   },
+  HINT_IDS: ['air', 'flip', 'boost', 'gadget'],
   isObj: function (o) { return !!o && typeof o === 'object' && !Array.isArray(o); },
   num0: function (n) { return typeof n === 'number' && isFinite(n) && n >= 0; },
   clone: function (o) { try { return JSON.parse(JSON.stringify(o)); } catch (e) { return null; } },
@@ -6355,6 +6771,7 @@ const SAVE = {
   clean: function (raw) {
     const D = this.defaults(), self = this, out = this.defaults();
     if (!this.isObj(raw)) return out;
+    out.musicMuted = raw.musicMuted === true;
     if (this.num0(raw.gold)) out.gold = raw.gold;
     if (this.num0(raw.gems)) out.gems = Math.floor(raw.gems);
     if (this.isObj(raw.boosts)) BOOST_KEYS.forEach(function (k) {
@@ -6396,6 +6813,7 @@ const SAVE = {
     if (typeof raw.selectedMap === 'string' && MAPS.DEFS[raw.selectedMap] && out.unlockedMaps.indexOf(raw.selectedMap) >= 0) out.selectedMap = raw.selectedMap;
     if (this.isObj(raw.bestMeters)) this.MAP_IDS.forEach(function (id) { if (self.num0(raw.bestMeters[id])) out.bestMeters[id] = raw.bestMeters[id]; });
     out.missions = window.MISSIONS ? MISSIONS.clean(raw.missions) : { slots: [], completed: 0 };
+    if (this.isObj(raw.hints)) this.HINT_IDS.forEach(function (k) { if (raw.hints[k] === 1 || raw.hints[k] === true) out.hints[k] = 1; });   // old saves simply have no hints
     return out;
   },
   snapshot: function () {
@@ -6403,12 +6821,13 @@ const SAVE = {
     const S = STATE;
     const bs = ensureBoostState();
     return { gold: S.gold, gems: Math.max(0, Math.floor(S.gems) || 0), boosts: { nitro: bs.nitro, spikes: bs.spikes, magnet: bs.magnet }, inventory: S.inventory, pendingChests: S.pendingChests, carStats: S.carStats, loadout: S.loadout,
-      selectedMap: S.selectedMap, unlockedMaps: S.unlockedMaps, unlockedVehicles: S.unlockedVehicles || [], bestMeters: S.bestMeters, missions: (window.MISSIONS ? MISSIONS.ensure() : S.missions) };
+      selectedMap: S.selectedMap, unlockedMaps: S.unlockedMaps, unlockedVehicles: S.unlockedVehicles || [], bestMeters: S.bestMeters, missions: (window.MISSIONS ? MISSIONS.ensure() : S.missions), hints: S.hints || {}, musicMuted: !!S.musicMuted };
   },
   makeSig: function () {
     try { return JSON.stringify(this.snapshot()); } catch (e) { return ''; }
   },
   syncDeps: function () {
+    ensureStarterGadget();
     try { GARAGE.ensureState(); } catch (e) { /* ignore */ }
     try { LOADOUT_UI.syncEquipped(); } catch (e) { /* ignore */ }
     try { MAPS.apply({ force: true, quiet: true }); } catch (e) { /* ignore */ }
@@ -6437,7 +6856,7 @@ const SAVE = {
       try { LOOT._ensure(); } catch (e) { /* optional */ }
       const c = this.clean(obj.data), S = STATE;
       S.gold = c.gold; S.gems = (typeof c.gems === 'number' && isFinite(c.gems) && c.gems >= 0) ? Math.floor(c.gems) : 0; S.boosts = { nitro: c.boosts.nitro, spikes: c.boosts.spikes, magnet: c.boosts.magnet }; S.inventory = c.inventory; S.pendingChests = c.pendingChests; S.carStats = c.carStats; S.loadout = c.loadout;
-      S.unlockedVehicles = c.unlockedVehicles; S.unlockedMaps = c.unlockedMaps; S.selectedMap = c.selectedMap; S.bestMeters = c.bestMeters; S.missions = c.missions;
+      S.unlockedVehicles = c.unlockedVehicles; S.unlockedMaps = c.unlockedMaps; S.selectedMap = c.selectedMap; S.bestMeters = c.bestMeters; S.missions = c.missions; S.hints = c.hints || {}; S.musicMuted = c.musicMuted;
       this.savedAt = (typeof obj.savedAt === 'number' && isFinite(obj.savedAt)) ? obj.savedAt : 0;
       return true;
     } catch (e) { return false; }
@@ -6487,14 +6906,10 @@ const SAVE = {
       else if (a === 'wipe') hardReset();
       else if (a === 'close') self.close();
     });
-    window.addEventListener('keydown', function (e) {            // keep P/Esc/R from unpausing or restarting underneath the dialog
-      if (!self.isOpen) return;
-      if (e.code === 'Escape') self.close();
-      e.stopImmediatePropagation(); e.preventDefault();
-    }, true);
     this.load();
     this.syncDeps();
     this.lastSig = this.makeSig();                               // AFTER load: cold boot must not write an empty save
+    ensureStarterGadget(); try { LOADOUT_UI.syncEquipped(); } catch (e) { /* ignore */ }
     this.timer = setInterval(function () { self.flush(); }, 600);
     document.addEventListener('visibilitychange', function () { if (document.hidden) self.flush(); });
     window.addEventListener('pagehide', function () { self.flush(); });
@@ -6502,13 +6917,14 @@ const SAVE = {
   }
 };
 function hardReset() {
+  runDistActive = false;                                            // wiped profile must not re-bank the old run
   try { localStorage.removeItem(SAVE.KEY); } catch (e) { /* ignore */ }
   const S = STATE;
   S.gold = 0; S.gems = 0; S.boosts = { nitro: 0, spikes: 0, magnet: 0 }; resetActiveBoosts(); S.inventory = {}; S.ownedParts = {}; S.pendingChests = [];
   S.carStats = { engine: 1, tires: 1, suspension: 1, fuel: 1, turbo: 0 };
   S.loadout = { chassis: 'starter', frontWeapon: { id: 'saw', level: 1, rarity: 'common' }, topWeapon: null, gadget: null };
   S.loadoutMeta = {};
-  S.unlockedVehicles = []; S.selectedMap = 'countryside'; S.unlockedMaps = ['countryside']; S.bestMeters = { countryside: 0, desert: 0, moon: 0 }; S.missions = window.MISSIONS ? MISSIONS.defaults() : null;
+  S.musicMuted = false; S.hints = {}; S.unlockedVehicles = []; S.selectedMap = 'countryside'; S.unlockedMaps = ['countryside']; S.bestMeters = { countryside: 0, desert: 0, moon: 0 }; S.missions = window.MISSIONS ? MISSIONS.defaults() : null;
   SAVE.syncDeps();
   SAVE.savedAt = 0; SAVE.lastSig = SAVE.makeSig();               // stop the 600ms poll re-writing an empty profile
   SAVE.close();
@@ -6524,13 +6940,14 @@ if (document.body) SAVE.init(); else document.addEventListener('DOMContentLoaded
 
 // === [MODULE: MENU] ===
 function refreshMenuRig() {
+  STATE.record = null;
   const P = CONFIG.CAR, S = STATE.carStats;
   try { if (typeof GARAGE !== 'undefined' && GARAGE.ensureState) GARAGE.ensureState(); } catch (e) { /* ignore */ }
   try { if (typeof LOADOUT_UI !== 'undefined' && LOADOUT_UI.syncEquipped) LOADOUT_UI.syncEquipped(); } catch (e) { /* ignore */ }
   STATE.runMods = computeRunMods();
   STATE.fuelMax = CONFIG.FUEL.capacity * (1 + 0.2 * (S.fuel - 1)) * STATE.runMods.vb.fuel;
   STATE.fuel = STATE.fuelMax;
-  STATE.time = 0; STATE.flips = 0; STATE.stub = null; STATE.tx = null; STATE.nextGateIndex = 0; STATE.clearedGates = new Set(); STATE.over = null; STATE.toasts = []; STATE.particles = [];
+  STATE.time = 0; STATE.flips = 0; STATE.stub = null; STATE.tx = null; STATE.nextGateIndex = 0; STATE.clearedGates = new Set(); STATE.over = null; STATE.toasts = []; STATE.particles = []; clearPopups();
   const k = suspTune(S.suspension, STATE.runMods.vb.suspension).k;
   const sag = Math.max(0, Math.min(P.travel, (P.gravity * 0.5) / k));
   const cy = terrainY(0) - (P.attachY + P.susLen + P.wheelR) + sag;
@@ -6543,11 +6960,13 @@ function refreshMenuRig() {
   INPUT.clear();
 }
 function enterMenu() {
+  FIN.reset(); DCAM.reset();
+  endRunDistance();
   if (typeof clearPostRunBeat === 'function') clearPostRunBeat();
   STATE.lastRunSummary = null;
   STATE.runStats = { gold: 0, gems: 0, chests: [] };
   if (window.GARAGE && GARAGE.isOpen && GARAGE.hideShell) GARAGE.hideShell();
-  document.body.classList.remove('in-garage', 'in-postbeat');
+  document.body.classList.remove('in-garage', 'in-postbeat', 'in-fight');
   const a = STATE.arena;
   if (a) { arResetHit(a); a.cleared = false; a.phase = null; }
   STATE.arena = null;
@@ -6733,6 +7152,8 @@ function syncControlDim() {                                        // pedals dim
   const isPaused = !!STATE.paused;
   if (document.body.classList.contains('in-menu') !== inMenu) document.body.classList.toggle('in-menu', inMenu);
   if (document.body.classList.contains('in-garage') !== inGar) document.body.classList.toggle('in-garage', inGar);
+  const inFightB = STATE.mode === 'transform' || STATE.mode === 'arena';
+  if (document.body.classList.contains('in-fight') !== inFightB) document.body.classList.toggle('in-fight', inFightB);
   if (document.body.classList.contains('in-driving') !== inDrive) document.body.classList.toggle('in-driving', inDrive);
   if (document.body.classList.contains('is-paused') !== isPaused) document.body.classList.toggle('is-paused', isPaused);
   if (inDrive && !isPaused) syncBoostHud();
@@ -6742,7 +7163,9 @@ function syncControlDim() {                                        // pedals dim
 function syncPedals() { elGas.classList.toggle('on', INPUT.gas); elBrake.classList.toggle('on', INPUT.brake); }
 function togglePause() {
   if (STATE.mode === 'menu' || STATE.mode === 'garage' || (window.GARAGE && GARAGE.isOpen)) return;
-  if (!STATE.paused && STATE.mode !== 'driving') return;
+  const m = STATE.mode, fightOk = m === 'transform' || (m === 'arena' && !!STATE.arena && !STATE.arena.hold && !STATE.arena.cleared);
+  if (!STATE.paused && m !== 'driving' && !fightOk) return;
+  if (!STATE.paused && postRunTimer) return;
   STATE.paused = !STATE.paused;
   if (STATE.paused) { INPUT.clear(); showOverlay('DURAKLATILDI', '', { text: 'DEVAM', fn: togglePause }, { text: 'BAŞTAN', fn: resetRun }, false, true); } else hideOverlay();
 }
@@ -6790,7 +7213,31 @@ $('ovSaveBtn').addEventListener('click', function () { if (typeof SAVE !== 'unde
   document.addEventListener('webkitfullscreenchange', onChange);
 })();
 $('pauseBtn').addEventListener('click', togglePause);
-$('restartBtn').addEventListener('click', resetRun);
+const RESTART_HOLD_MS = 900, restartBtn = $('restartBtn'), RH = { t0: 0, raf: 0, src: '' };
+function inFight() { return STATE.mode === 'transform' || STATE.mode === 'arena'; }
+function restartHoldCancel(tap) {
+  const was = RH.raf !== 0;
+  if (RH.raf) { cancelAnimationFrame(RH.raf); RH.raf = 0; }
+  restartBtn.style.setProperty('--hp', '0'); restartBtn.classList.remove('holding');
+  if (was && tap && STATE.mode === 'driving') toast('BAŞTAN İÇİN BASILI TUT', '#cfe0f5');
+  RH.src = '';
+}
+function restartHoldStep(now) {
+  RH.raf = 0;
+  if (inFight() || STATE.mode === 'menu' || STATE.mode === 'garage' || STATE.mode === 'gameover' || postRunTimer || anyModalOpen()) { restartHoldCancel(false); return; }
+  const p = Math.min(1, (now - RH.t0) / RESTART_HOLD_MS);
+  restartBtn.style.setProperty('--hp', String(p));
+  if (p >= 1) { restartHoldCancel(false); resetRun(); return; }
+  RH.raf = requestAnimationFrame(restartHoldStep);
+}
+function restartHoldStart(src) {
+  if (RH.raf || inFight() || STATE.mode === 'menu' || STATE.mode === 'garage' || postRunTimer || anyModalOpen()) return;
+  RH.src = src; RH.t0 = performance.now(); restartBtn.classList.add('holding');
+  RH.raf = requestAnimationFrame(restartHoldStep);
+}
+restartBtn.addEventListener('pointerdown', function (e) { e.preventDefault(); try { restartBtn.setPointerCapture(e.pointerId); } catch (_) { } restartHoldStart('ptr'); });
+['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (n) { restartBtn.addEventListener(n, function () { if (RH.src === 'ptr') restartHoldCancel(n === 'pointerup'); }); });
+restartBtn.addEventListener('click', function (e) { e.preventDefault(); });
 function anyModalOpen() {
   if (isPortrait()) return true;
   const sd = $('save-dlg'), gr = $('garage'), lu = $('lootui'), mn = $('menu-ov');
@@ -6807,32 +7254,9 @@ function anyModalOpen() {
     (lu && lu.style.display && lu.style.display !== 'none')
   );
 }
-window.addEventListener('keydown', function (e) {
-  if (postRunTimer && (e.code === 'Space' || e.code === 'Enter')) {
-    if (anyModalOpen()) return;
-    e.preventDefault(); finishPostRunToGarage(); return;
-  }
-  if (STATE.mode === 'menu' || STATE.mode === 'garage' || (window.GARAGE && GARAGE.isOpen)) return;
-  if (e.code === 'ArrowRight' || e.code === 'KeyD') { if (anyModalOpen()) return; INPUT.kGas = true; }
-  else if (e.code === 'ArrowLeft' || e.code === 'KeyA') { if (anyModalOpen()) return; INPUT.kBrake = true; }
-  else if (e.code === 'KeyR') { if (anyModalOpen() || postRunTimer) return; resetRun(); }
-  else if (e.code === 'KeyP' || e.code === 'Escape') { if (anyModalOpen() || postRunTimer) return; togglePause(); }
-  else if (e.code === 'Digit1' || e.code === 'Digit2' || e.code === 'Digit3') {
-    if (STATE.mode !== 'driving' || STATE.paused || anyModalOpen() || postRunTimer) return;
-    activateBoost(e.code === 'Digit1' ? 'nitro' : e.code === 'Digit2' ? 'spikes' : 'magnet');
-    e.preventDefault(); return;
-  }
-  else return;
-  e.preventDefault(); syncPedals();
-});
-window.addEventListener('keyup', function (e) {
-  if (e.code === 'ArrowRight' || e.code === 'KeyD') INPUT.kGas = false;
-  else if (e.code === 'ArrowLeft' || e.code === 'KeyA') INPUT.kBrake = false;
-  syncPedals();
-});
-window.addEventListener('blur', function () { INPUT.clear(); });
+window.addEventListener('blur', function () { INPUT.clear(); restartHoldCancel(false); });
 window.addEventListener('resize', resize); window.addEventListener('orientationchange', resize);
-document.addEventListener('visibilitychange', function () { if (document.hidden && STATE.mode === 'driving' && !STATE.paused) togglePause(); });
+document.addEventListener('visibilitychange', function () { if (document.hidden && !STATE.paused && !anyModalOpen()) togglePause(); });   // auto-pause on tab hide (driving / transform / arena; togglePause ignores other modes)
 document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
 document.addEventListener('touchmove', function (e) { e.preventDefault(); }, { passive: false });
@@ -6842,10 +7266,131 @@ function fixedUpdate(dt) {
     STATE.time += dt;
     stepPhysics(dt);
     if (STATE.mode !== 'driving') return;
-    collectPickups(dt); updateFuel(dt); checkGates();
+    collectPickups(dt); updateFuel(dt); checkGates(); checkRecord();
   } else if (STATE.mode === 'transform') TransformStub.update(dt);
   else if (STATE.mode === 'arena') ArenaStub.update(dt);
 }
+// === [MODULE: FEEL_HINTS] (Batch 2A) ===
+// FEEL: hard-landing / roof-break feedback = camera dip (read by render()) + synthesized thud (AudioFx, respects mute) + guarded vibration.
+// HINTS: lightweight first-run hints (Turkish). Seen flags live in STATE.hints, persisted inside hcr_cats_save_v1 (SAVE.snapshot/clean/load).
+const FEEL = {
+  HARD: 480, FULL: 1150, t0: 0, amp: 0, dur: 0.34, lastImp: 0, lastImpAt: 0, lastFx: 0,
+  RM: (function () { try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; } })(),
+  kOf: function (imp) { return Math.max(0, Math.min(1, (imp - this.HARD) / (this.FULL - this.HARD))); },
+  kick: function (amp, dur) {
+    const now = performance.now();
+    if (this.amp > 0 && this.offY() !== 0 && Math.abs(this.offY()) > amp * 0.8) return;   // already dipping harder
+    this.t0 = now; this.amp = amp; this.dur = dur;
+  },
+  offY: function () {                                              // negative = camera dips (world rises); 0 when idle
+    if (!(this.amp > 0)) return 0;
+    const e = (performance.now() - this.t0) / 1000;
+    if (e >= this.dur) { this.amp = 0; return 0; }
+    const a = 0.06, c = e < a ? e / a : Math.pow(1 - (e - a) / (this.dur - a), 2);
+    return -this.amp * c * (this.RM ? 0.4 : 1);
+  },
+  land: function (imp) {                                           // imp = existing wheel impact magnitude (px/s along the surface normal)
+    const now = performance.now(); this.lastImp = imp; this.lastImpAt = now;
+    if (imp < this.HARD || now - this.lastFx < 220) return;
+    this.lastFx = now;
+    const k = this.kOf(imp);
+    this.kick(3.5 + 9 * k, 0.26 + 0.14 * k);
+    AudioFx.thud(k, false);
+    AudioFx.buzz(Math.round(10 + 24 * k));
+  },
+  roof: function (car) {                                           // called once from breakCarRoof(); scaled by the freshest wheel impact (floor: always a heavy hit)
+    const now = performance.now(); let imp = 0;
+    if (car && car.wheels) for (let i = 0; i < car.wheels.length; i++) imp = Math.max(imp, car.wheels[i].impact || 0);
+    if (now - this.lastImpAt < 450) imp = Math.max(imp, this.lastImp);
+    const k = Math.max(0.55, this.kOf(imp));
+    this.lastFx = now;
+    this.kick(6 + 8 * k, 0.42);
+    AudioFx.thud(k, true);
+    AudioFx.buzz([26, 24, Math.round(34 + 24 * k)]);
+  }
+};
+AudioFx.brace = function (hit) {                                    // 2B: synthesized brace clank; silent when muted / not unlocked
+  if (this.muted || !this.ctx || this.ctx.state !== 'running') return;
+  try {
+    this.tone(hit ? 180 : 520, hit ? 0.22 : 0.08, 'square', hit ? 0.13 : 0.09, 0, hit ? 60 : 880);
+    this.tone(hit ? 1568 : 1175, 0.14, 'triangle', 0.12, 0.02);
+    if (hit) this.noise(0.14, 0.18, 'bandpass', 2400, 500);
+  } catch (e) { /* ignore */ }
+};
+AudioFx.thud = function (k, roof) {                                // pure Web Audio (no assets); silent when muted / not unlocked
+  if (this.muted || !this.ctx || this.ctx.state !== 'running') return;
+  const now = Date.now(); if (now - (this.last.thud || 0) < 140) return; this.last.thud = now;
+  try {
+    const v = 0.11 + 0.14 * k;
+    this.tone(104 - 18 * k, 0.2 + 0.14 * k, 'sine', v, 0, 34);
+    this.noise(0.1 + 0.09 * k, v * 0.85, 'lowpass', 760, 90);
+    if (roof) { this.tone(330, 0.09, 'square', 0.05 + 0.04 * k, 0, 120); this.noise(0.16, 0.08 + 0.05 * k, 'highpass', 1800, 4200, 0.01); }
+  } catch (e) { /* audio unavailable */ }
+};
+
+const HINTS = {
+  DUR: 4.6, GAP: 2.2, el: null, cur: null, idle: 0, lastTime: 0, inited: false,
+  TXT: {
+    air: 'Havadayken GAZ burnu yukarı, FREN aşağı eğer',
+    flip: 'Havada tam tur at: TAKLA BONUSU altın kazandırır',
+    boost: 'Takviyeler: ekrandaki düğmelere dokun veya 1 / 2 / 3 tuşları',
+    gadget: 'Gadget: sağ alttaki düğmeye dokun'
+  },
+  init: function () {
+    if (this.inited) return; this.inited = true;
+    try {
+      const st = document.createElement('style'); st.id = 'hint-style';
+      st.textContent = '#hint{position:fixed;left:50%;top:clamp(84px,32%,170px);transform:translate(-50%,6px);max-width:min(78vw,460px);padding:7px 14px;border-radius:12px;background:rgba(8,14,26,.78);border:1px solid rgba(255,255,255,.22);color:#e8f1ff;font:700 13px/1.3 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-align:center;pointer-events:none;opacity:0;transition:opacity .35s,transform .35s;z-index:7}' +
+        '#hint.on{opacity:1;transform:translate(-50%,0)}body.is-paused #hint,body.in-menu #hint,body.in-garage #hint{opacity:0!important}';
+      document.head.appendChild(st);
+      this.el = document.createElement('div'); this.el.id = 'hint'; this.el.setAttribute('role', 'status'); this.el.setAttribute('aria-live', 'polite');
+      document.body.appendChild(this.el);
+    } catch (e) { this.el = null; }
+  },
+  flags: function () { const S = STATE; if (!S.hints || typeof S.hints !== 'object' || Array.isArray(S.hints)) S.hints = {}; return S.hints; },
+  mark: function (id) { this.flags()[id] = 1; },                   // SAVE's 600 ms signature poll persists it; no extra timer here
+  show: function (id, sig) {
+    this.init(); if (!this.el) return;
+    this.cur = { id: id, age: 0, sig: sig || 0, flips: STATE.flips || 0 };
+    this.el.textContent = this.TXT[id]; this.el.classList.add('on');
+  },
+  hide: function () { if (this.el) this.el.classList.remove('on'); this.cur = null; this.idle = 0; },
+  tick: function (dt) {
+    const S = STATE, h = this.flags(), m = S.mode, car = S.car, ar = S.arena;
+    const live = !S.paused && (m === 'driving' || m === 'arena') && !isPortrait() && !(window.GARAGE && GARAGE.isOpen) && !postRunTimer;
+    if (S.time < this.lastTime - 0.5 && m === 'driving') { if (this.cur) this.hide(); }   // run restarted
+    this.lastTime = m === 'driving' ? S.time : this.lastTime;
+    if (!live || !car) { if (this.cur) this.hide(); return; }
+    const sig = (INPUT.gas ? 1 : 0) | (INPUT.brake ? 2 : 0);
+    // learn-by-doing: never teach what the player already did
+    if (!h.flip && (S.flips || 0) > 0) this.mark('flip');
+    if (!h.boost && (activeBoosts.nitro > 0 || activeBoosts.spikes > 0 || activeBoosts.magnet > 0)) this.mark('boost');
+    if (!h.gadget && m === 'arena' && ar && ar.gad && ar.gad.id && ar.gad.cd > 0 && ar.t > 0.5 && !this.cur) this.mark('gadget');
+    const c = this.cur;
+    if (c) {
+      if ((c.id === 'gadget') !== (m === 'arena')) { this.hide(); return; }
+      c.age += dt;
+      let done = false;
+      if (c.id === 'air') done = car.air && sig !== c.sig;           // changed pedals while airborne
+      else if (c.id === 'flip') done = (S.flips || 0) > c.flips || car.flipsPending > 0;
+      else if (c.id === 'boost') done = activeBoosts.nitro > 0 || activeBoosts.spikes > 0 || activeBoosts.magnet > 0;
+      else if (c.id === 'gadget') done = !ar || !(ar.gad && ar.gad.id) || ar.gad.cd > 0 || ar.hold || !!ar.end;
+      if (done) { if (c.id !== 'gadget' || (ar && ar.gad && ar.gad.cd > 0)) this.mark(c.id); this.hide(); return; }
+      if (c.age >= this.DUR) { this.mark(c.id); this.hide(); }       // auto-fade: counts as seen
+      return;
+    }
+    this.idle += dt; if (this.idle < this.GAP) return;
+    if (m === 'arena') {
+      if (!h.gadget && ar && ar.gad && ar.gad.id && ar.gad.cd <= 0 && !ar.hold && !ar.end && ar.t > 0.8) this.show('gadget', sig);
+      return;
+    }
+    if (S.time < 2.0) return;
+    if (!h.air && car.air && car.airT > 0.45) this.show('air', sig);
+    else if (h.air && !h.flip && car.air && car.airT > 0.9) this.show('flip', sig);
+    else if (!h.boost && !car.air && S.time > 5 && ((S.boosts.nitro | 0) + (S.boosts.spikes | 0) + (S.boosts.magnet | 0)) > 0) this.show('boost', sig);
+  }
+};
+
 function isPortrait() { return window.innerHeight > window.innerWidth; }
 let lastT = 0, acc = 0;
 function frame(now) {
@@ -6853,17 +7398,19 @@ function frame(now) {
   let dt = (now - lastT) / 1000; lastT = now; if (!(dt > 0)) dt = 0; if (dt > CONFIG.MAX_FRAME) dt = CONFIG.MAX_FRAME;
   const inGarage = STATE.mode === 'garage' || !!(window.GARAGE && GARAGE.isOpen);
   const active = !isPortrait() && !STATE.paused && !inGarage;
+  const ts = active ? FIN.step(dt) : 1;                            // #19: real dt in, time scale out
   if (active) {
-    acc += dt; let n = 0;
+    acc += dt * ts; let n = 0;
     while (acc >= CONFIG.DT && n < CONFIG.MAX_STEPS) { fixedUpdate(CONFIG.DT); acc -= CONFIG.DT; n++; }
     if (n === CONFIG.MAX_STEPS) acc = 0;
   } else if (inGarage) {
     acc = 0;
   }
   syncControlDim();
+  try { HINTS.tick(dt); } catch (e) { /* hints must never break the frame loop */ }
   if (inGarage) return;
   const live = STATE.mode === 'driving' || STATE.mode === 'transform' || STATE.mode === 'arena';
-  updateVisuals(active ? dt : 0, acc / CONFIG.DT, active && live ? dt : 0);
+  updateVisuals(active ? dt * ts : 0, acc / CONFIG.DT, active && live ? dt * ts : 0);
   render(acc / CONFIG.DT);
 }
 resize(); MENU.init(); enterMenu();
